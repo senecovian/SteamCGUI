@@ -1,0 +1,42 @@
+# SteamCGUI
+
+A Windows interface for [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD) with a Workshop browser and downloader.
+
+## What it covers
+
+| Page | Purpose |
+| --- | --- |
+| Account | Password, Steam Guard, anonymous, offline and token sign-in, licenses, packages |
+| Apps and servers | Install, update, verify, uninstall, launch, betas, languages, platforms, download limits |
+| App info and depots | App metadata, branches, depots, manifests and direct depot downloads |
+| Workshop browser | Browse Steam and queue the current item or collection |
+| Workshop downloads | Queue, retries, library, update checks and installation into supported games |
+| Workshop publishing | Create or update items and their VDF files |
+| App builds | Create, preview and upload SteamPipe builds |
+| All commands | Every SteamCMD command with typed arguments |
+| Variables | Every SteamCMD variable, with values that can be applied at each start |
+| Scripts | Write, run and export SteamCMD scripts |
+
+The command and variable lists come from SteamCMD's own `find` output. **Refresh** reads them again, so commands added by later SteamCMD versions also appear.
+
+## Requirements
+
+- 64-bit Windows 10 version 1809 or later
+- Microsoft Edge WebView2 Runtime for the Workshop browser
+- Internet access
+
+SteamCMD is downloaded from Valve on first use, or an existing copy can be chosen. Data is kept in a `data` folder beside the program, or in `%LOCALAPPDATA%\SteamCGUI` when that folder is not writable. Passwords are passed to SteamCMD and never saved.
+
+## Building
+
+Requires the .NET 11 SDK.
+
+```powershell
+dotnet publish src/SteamCGUI/SteamCGUI.csproj -c Release -o publish
+```
+
+## License
+
+[GNU Lesser General Public License, version 2.1](LICENSE). Not affiliated with Valve.
+
+The program includes the Microsoft Edge WebView2 SDK, Copyright (C) Microsoft Corporation, under its [BSD-style license](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4443.33/License).

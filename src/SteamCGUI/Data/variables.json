@@ -1,0 +1,2137 @@
+[
+ {
+  "name": "@bAssertOnProtoBufBodyMismatch",
+  "value": "1",
+  "description": "Assert when a body parsed ahead of the main thread is not the type the handler builds. See"
+ },
+ {
+  "name": "@bCallerDeadlineAbortJobDisableWhenHTTPReqStart",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@bClientDownloadUseHTTPS",
+  "value": "0",
+  "description": "Set this to use HTTPS on supported download servers"
+ },
+ {
+  "name": "@bClientOpenCacheStickyRedirects",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@bClientTryRequestManifestWithoutCode",
+  "value": "0",
+  "description": "If set, client will try to get a manifest even without a manifest request code"
+ },
+ {
+  "name": "@bCloudSyncFailDownloadIfGameOutOfDate",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@bCSForceNoCache",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@bDepotBuilderReadBufferSizeKB",
+  "value": "8192",
+  "description": ""
+ },
+ {
+  "name": "@bDepotBuilderUnbufferedReads",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@bDisableDualStackDownloads",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@bDownloadThrottleDuringCloudSync",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@bEnableFrameFuncOverageWarnings",
+  "value": "0",
+  "description": "This turns on the spew in SPEW_MISC at level 4, still need to adjust spew levels to see it."
+ },
+ {
+  "name": "@bEnableHTTP2OnAllCHTTPClients",
+  "value": "0",
+  "description": "Enable HTTP/2 on all CHTTPClients automatically for SSL connections"
+ },
+ {
+  "name": "@bEnableLogTearOff",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@bEnableNetworkJobsOwnStartList",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@bEnableOfflineLogonTicket",
+  "value": "1",
+  "description": "If true, an offline logon ticket will be requested during logon if none is cached"
+ },
+ {
+  "name": "@bEnableSiteLicenseConnect",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@bEnableSiteLicenseConsoleLogging",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@bEnableSpewThrottle",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@bEnforceValidEmailDomains",
+  "value": "1",
+  "description": "Enable valid email domains in BIsValidEmailAddress"
+ },
+ {
+  "name": "@bForceStreamUnsupportedApp",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@bHTTPClientCaptureAllRequestSpew",
+  "value": "0",
+  "description": "Record every SPEW_HTTPCLIENT line per request (CHTTPRequestHandle::GetCapturedSpew), not just failures and anomalies, so a timeout or an error handler can dump the full story of that one request. Always on while a server test set is running."
+ },
+ {
+  "name": "@bHttpClientRecordHostnameDimension",
+  "value": "0",
+  "description": "Group HTTP metrics by hostname. Careful, the cardinality of your in-memory map might be large."
+ },
+ {
+  "name": "@bHTTPServerHTTP2Enabled",
+  "value": "0",
+  "description": "Global default for whether CHTTPServer advertises/accepts HTTP/2 (over TLS via ALPN). A server that calls SetHTTP2Enabled() explicitly overrides this value."
+ },
+ {
+  "name": "@bLANPeerConnectionTimeoutSec",
+  "value": "5",
+  "description": ""
+ },
+ {
+  "name": "@bLogMessageToProtobufClass",
+  "value": "1",
+  "description": "We we first discover the protobuf class used for a particular EMsg, log it"
+ },
+ {
+  "name": "@bMeasureSSLLatencyStats",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@bMetricsEnabled",
+  "value": "1",
+  "description": "Enabling allows jobs to collect and report metrics through IMetricsReporters."
+ },
+ {
+  "name": "@bMsgErrorDump",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@bParseKVSpewRejectedValue",
+  "value": "0",
+  "description": "When ParseKV rejects a field that isn't a valid integer, include the rejected value in the warning"
+ },
+ {
+  "name": "@bProfileYieldsInTestSuiteJobs",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@bProtobufParseSizeProfile",
+  "value": "1",
+  "description": "Track a histogram of protobuf message body sizes as they are parsed. See the protobuf_parse_stats console command."
+ },
+ {
+  "name": "@bProtobufParseTimeProfile",
+  "value": "0",
+  "description": "Also time each protobuf body parse, so protobuf_parse_stats can report time per size bucket and how much parse time actually moved off the job thread. Off by default - it adds two clock samples per parse."
+ },
+ {
+  "name": "@bRefreshDownloadSourcesFrequently",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@bRequireOfflineLogonTicket",
+  "value": "1",
+  "description": "If true, a valid offline logon ticket is required when logging in in offline or no connection mode"
+ },
+ {
+  "name": "@bScreenshotsLegacyCloudUpload",
+  "value": "0",
+  "description": "If set, use the legacy Steam Cloud upload path for screenshot uploads"
+ },
+ {
+  "name": "@bShaderClientGetBucketManifestUseWebAPI",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@bSiteLicenseAllowCachedClientCredentials",
+  "value": "0",
+  "description": "Allow Steam clients that associate to this site to save username and auth credentials locally"
+ },
+ {
+  "name": "@bSiteLicenseGetUserApprovalForAssociation",
+  "value": "1",
+  "description": "Require user approval before associating to a site license server on the local network"
+ },
+ {
+  "name": "@bSiteLicenseProxyCacheIsExternalProcess",
+  "value": "0",
+  "description": "If set, the caching content proxy will be handled by some process other than steamcmd. You probably also should set @sSiteLicenseProxyExplicitIP."
+ },
+ {
+  "name": "@bSiteLicenseProxyEnableIPv6",
+  "value": "0",
+  "description": "If set, we will enable ipv6 communications to the Steam servers"
+ },
+ {
+  "name": "@bSiteLicenseServer",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@bSiteLicenseServerGUI",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@bSSLDirectWSASend",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@cbPartnerUploadChunkSize",
+  "value": "1000000",
+  "description": "Chunk size to use for POSTing partner uploads"
+ },
+ {
+  "name": "@cCSClientMaxNumSocketsPerHost",
+  "value": "4",
+  "description": ""
+ },
+ {
+  "name": "@cCSClientMaxNumSocketsPerHostForCachingProxy",
+  "value": "32",
+  "description": ""
+ },
+ {
+  "name": "@cDefaultInitialDownloadSources",
+  "value": "4",
+  "description": ""
+ },
+ {
+  "name": "@cDepotBuilderFileChunkingThreads",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@cFileChunkingCRCFalseAlarmBytesToSkip",
+  "value": "128",
+  "description": ""
+ },
+ {
+  "name": "@cFileChunkingCRCFalseAlarmThreshold",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@cFileChunkingSupersectionSizeMB",
+  "value": "1024",
+  "description": ""
+ },
+ {
+  "name": "@client_simulated_latency_ms",
+  "value": "0",
+  "description": "Add this many ms of fake latency to every non-loopback HTTP request and every message from the CM"
+ },
+ {
+  "name": "@cloud_testdynamicsyncapp",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@cMaxContentServersToRequest",
+  "value": "20",
+  "description": ""
+ },
+ {
+  "name": "@cMaxInitialDownloadSources",
+  "value": "-1",
+  "description": ""
+ },
+ {
+  "name": "@cMinimumJobTimeoutsToCheckPerFrame",
+  "value": "100",
+  "description": ""
+ },
+ {
+  "name": "@cNetEncryptionHandshakeWorkMax_HighPri",
+  "value": "8000",
+  "description": ""
+ },
+ {
+  "name": "@cNetEncryptionHandshakeWorkMax_LowPri",
+  "value": "2000",
+  "description": ""
+ },
+ {
+  "name": "@cNetEncryptionHandshakeWorkMax_MedPri",
+  "value": "4000",
+  "description": ""
+ },
+ {
+  "name": "@cPartnerUploadChunksInFlight",
+  "value": "4",
+  "description": "Partner upload chunks to POST at once"
+ },
+ {
+  "name": "@csecCSJobSuccessfulRequestTimeWindow",
+  "value": "60",
+  "description": ""
+ },
+ {
+  "name": "@csecCSRequestProcessorTimeOut",
+  "value": "300",
+  "description": ""
+ },
+ {
+  "name": "@csecDurationControlPeriod",
+  "value": "",
+  "description": "Override default duration-control / anti-indulgence time period. If nonzero, initial playtime threshold is this value in seconds"
+ },
+ {
+  "name": "@csecDurationControlPeriodToday",
+  "value": "",
+  "description": "Override default duration-control / anti-indulgence time period. If nonzero, per-day playtime threshold is this value in seconds"
+ },
+ {
+  "name": "@csecDurationControlSimulated",
+  "value": "",
+  "description": "Simulate having already played this many seconds of playtime."
+ },
+ {
+  "name": "@csecDurationControlSimulatedNonRecent",
+  "value": "",
+  "description": "Simulate having already played this many seconds of playtime today, but not recently."
+ },
+ {
+  "name": "@csecFavoriteGameAccountCacheTime",
+  "value": "86400",
+  "description": "Control how often we refresh the account IDs in the game server favorites list"
+ },
+ {
+  "name": "@csecIncomingDataRatePeriod",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@csecSiteLicenseProxyStatsLog",
+  "value": "60",
+  "description": "Log proxy stats this often"
+ },
+ {
+  "name": "@csecSiteLicenseProxyStatsUpdate",
+  "value": "1",
+  "description": "update proxy stats internally this often"
+ },
+ {
+  "name": "@csecUpdateTargetNumConnectionsEpoch",
+  "value": "10",
+  "description": ""
+ },
+ {
+  "name": "@cSecUploadDownloadRates",
+  "value": "300",
+  "description": ""
+ },
+ {
+  "name": "@CSInterfaceProxyPassword",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "@CSInterfaceProxyUsername",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "@cUDPSendRetries",
+  "value": "8",
+  "description": ""
+ },
+ {
+  "name": "@CustomBinaryRequestRetryTimes",
+  "value": "20",
+  "description": ""
+ },
+ {
+  "name": "@DepotBuilderConfigRoot",
+  "value": "./depotscripts",
+  "description": ""
+ },
+ {
+  "name": "@DepotBuilderContentRoot",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "@DepotBuilderDeltaMaxChunks",
+  "value": "20000",
+  "description": ""
+ },
+ {
+  "name": "@DepotBuilderEnableVZd",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@DepotBuilderMaxParallelUploadChunks",
+  "value": "24",
+  "description": ""
+ },
+ {
+  "name": "@DepotBuilderNoReslist",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@DepotBuilderNumHTTPSocketsToMDS",
+  "value": "12",
+  "description": ""
+ },
+ {
+  "name": "@DepotBuilderOutputRoot",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "@DepotBuilderParallelUploadChunks",
+  "value": "6",
+  "description": ""
+ },
+ {
+  "name": "@DepotBuilderProgressTimeout",
+  "value": "1000",
+  "description": ""
+ },
+ {
+  "name": "@DepotBuilderVZdMinRatio",
+  "value": "0.4",
+  "description": ""
+ },
+ {
+  "name": "@DepotBuilderXORMatchPercent",
+  "value": "95",
+  "description": ""
+ },
+ {
+  "name": "@durationControlNightCheck",
+  "value": "1",
+  "description": "Time of day check for duration-control feature. 1 = normal. 2 = force night-time. 0 = disable checks, only enabled for age verified accounts"
+ },
+ {
+  "name": "@EnableUDPHistory",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@fDownloadRateImprovementToAddAnotherConnection",
+  "value": "1.2",
+  "description": ""
+ },
+ {
+  "name": "@fMinDataRateToAttemptTwoConnectionsMbps",
+  "value": "1.5",
+  "description": ""
+ },
+ {
+  "name": "@ForceContentServer",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "@ForceContentServerHTTPS",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@ForceContentServerType",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "@GCNameOverride",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "@LocalContentServer",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "@LogFileFolderName",
+  "value": "",
+  "description": "Use something other than 'logs' as the folder for log files"
+ },
+ {
+  "name": "@MatchmakingCreatePingWaitTime",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@MatchmakingJoinPingWaitTime",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@MatchmakingSearchPingWaitTime",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@MatchmakingTotalPingWaitTime",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@MaxOutstandingSendThreadItemFatalAssert",
+  "value": "30000",
+  "description": ""
+ },
+ {
+  "name": "@MaxOutstandingSendThreadItemFatalAssertSecondsAtLimit",
+  "value": "30",
+  "description": ""
+ },
+ {
+  "name": "@MaxOutstandingSendThreadItemSleep",
+  "value": "10000",
+  "description": ""
+ },
+ {
+  "name": "@metricsDisabledCatalogs",
+  "value": "",
+  "description": "Comma separated list of metrics catalogs to disable. This is the last check."
+ },
+ {
+  "name": "@metricsDisabledOperations",
+  "value": "",
+  "description": "Comma separated list of metrics operations that are disabled. This setting has highest priority"
+ },
+ {
+  "name": "@metricsEnabledOperations",
+  "value": "",
+  "description": "Comma separated list of metrics operations. Overrides disabled catalogs"
+ },
+ {
+  "name": "@nBootReserveRetryPeriodSec",
+  "value": "30",
+  "description": "Number of seconds to wait before retrying after failing to create a boot reserve file. Should be a multiple of 10."
+ },
+ {
+  "name": "@nCallerDeadlineHopLatencyMS",
+  "value": "10",
+  "description": "When we send a message expecting a reply from a job with a deadline, set the timeout on the message to [current time remaining in this job] - N ms. A negative value prevents propagating caller deadlines down the chain"
+ },
+ {
+  "name": "@nClientCloudMaxMBParallelDownloads",
+  "value": "64",
+  "description": ""
+ },
+ {
+  "name": "@nClientCloudMaxMBParallelUploads",
+  "value": "64",
+  "description": ""
+ },
+ {
+  "name": "@nClientCloudMaxNumParallelDeletes",
+  "value": "10",
+  "description": ""
+ },
+ {
+  "name": "@nClientCloudMaxNumParallelDownloads",
+  "value": "10",
+  "description": ""
+ },
+ {
+  "name": "@nClientCloudMaxNumParallelUploads",
+  "value": "10",
+  "description": ""
+ },
+ {
+  "name": "@nClientCloudMaxNumUploadsPerBatch",
+  "value": "100",
+  "description": ""
+ },
+ {
+  "name": "@nClientCMDirectoryResultLoadPercentDither",
+  "value": "10",
+  "description": "Dither to apply to CM server loads received by CMDirectory query"
+ },
+ {
+  "name": "@nClientCMUDPPingTimeGoodEnoughThresholdMS",
+  "value": "50",
+  "description": ""
+ },
+ {
+  "name": "@nClientCMUDPPingTimeoutUseGoodEnoughMS",
+  "value": "250",
+  "description": ""
+ },
+ {
+  "name": "@nClientDownloadEnableHTTP2PlatformLinux",
+  "value": "1",
+  "description": "Enable HTTP/2 connections on Linux clients"
+ },
+ {
+  "name": "@nClientDownloadEnableHTTP2PlatformWindows",
+  "value": "1",
+  "description": "Enable HTTP/2 connections on Windows clients"
+ },
+ {
+  "name": "@nClientDownloadEnableHTTP2RelBranch",
+  "value": "0",
+  "description": "Only enable HTTP/2 on enabled platforms on rel branch client if this is set"
+ },
+ {
+  "name": "@nClientDownloadInitWindowSizeHTTP2Connection",
+  "value": "10000000",
+  "description": "Init per-connection window size for HTTP/2."
+ },
+ {
+  "name": "@nClientDownloadInitWindowSizeHTTP2Stream",
+  "value": "2000000",
+  "description": "Init per-stream window size for HTTP/2."
+ },
+ {
+  "name": "@nClientDownloadProbUseHTTP2IfAvailable",
+  "value": "50",
+  "description": "If http/2 is available for a given download source, use it w/ this probability [0,100]"
+ },
+ {
+  "name": "@nClientEnableHTTP2PlatformLinux",
+  "value": "1",
+  "description": "Enable HTTP/2 connections on Linux clients"
+ },
+ {
+  "name": "@nClientEnableHTTP2PlatformWindows",
+  "value": "1",
+  "description": "Enable HTTP/2 connections on Windows clients"
+ },
+ {
+  "name": "@nClientEnableIPv6ForHTTPPlatformLinux",
+  "value": "0",
+  "description": "Enable IPv6 HTTP connections by default on Linux clients"
+ },
+ {
+  "name": "@nClientEnableIPv6ForHTTPPlatformWindows",
+  "value": "0",
+  "description": "Enable IPv6 HTTP connections by default on Windows clients"
+ },
+ {
+  "name": "@nClientFrameRateReportBatchSize",
+  "value": "60",
+  "description": "Number of frame rate reports to collect locally before sending to the server"
+ },
+ {
+  "name": "@nClientFrameRateReportMaxHoursPerWeek",
+  "value": "10",
+  "description": "Maximum hours of frame rate data a client may submit per app per week; 0 = unlimited"
+ },
+ {
+  "name": "@nClientFrameRateReportSecs",
+  "value": "60",
+  "description": "Number of seconds between individual frame rate reports"
+ },
+ {
+  "name": "@nClientInitWindowSizeHTTP2Connection",
+  "value": "10000000",
+  "description": "Init per-connection window size for HTTP/2."
+ },
+ {
+  "name": "@nClientInitWindowSizeHTTP2Stream",
+  "value": "2000000",
+  "description": "Init per-stream window size for HTTP/2."
+ },
+ {
+  "name": "@nClientQueryCMDirectoryBeforeConnect",
+  "value": "1",
+  "description": "Use CMDirectory webapi to get fresh CM list on connect - 0=disabled, 1=enabled, 2=main/dev/beta clients only"
+ },
+ {
+  "name": "@nClientServiceMethodForDownloadListPercent",
+  "value": "100",
+  "description": ""
+ },
+ {
+  "name": "@nContentDeltaChunkAppendChunksAfterProtobufSizeThresholdMB",
+  "value": "33",
+  "description": ""
+ },
+ {
+  "name": "@nContentUpdateAutoVerifyCleanBytesThresholdMB",
+  "value": "2048",
+  "description": "How many clean MB must we verify before backing off on auto-verifies"
+ },
+ {
+  "name": "@nContentUpdateAutoVerifyEnable",
+  "value": "1",
+  "description": "0 = disabled; 1 = enabled all clients"
+ },
+ {
+  "name": "@nContentUpdateAutoVerifyIntervalDays",
+  "value": "15",
+  "description": "Auto-verify game updates ever N days"
+ },
+ {
+  "name": "@nCSClientRateLimitKbps",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@nCSJob404ResponseLimit",
+  "value": "25",
+  "description": ""
+ },
+ {
+  "name": "@nCSJob5xyResponseLimit",
+  "value": "10",
+  "description": ""
+ },
+ {
+  "name": "@nDownloadLANChunkCacheSizeMB",
+  "value": "128",
+  "description": ""
+ },
+ {
+  "name": "@nDownloadLANPeerGroup",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@NetConnectionBufferMsgLimit",
+  "value": "1000",
+  "description": "Max # of message that will be buffered into a single zipped packet"
+ },
+ {
+  "name": "@net_backlog_bytes_allowed",
+  "value": "60000000",
+  "description": ""
+ },
+ {
+  "name": "@net_backlog_time_allowed_sec",
+  "value": "8",
+  "description": ""
+ },
+ {
+  "name": "@net_loopback",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@nHTTPServerHTTP2InitWindowSizePerConnection",
+  "value": "3145728",
+  "description": "Default HTTP/2 per-connection flow-control initial window size in bytes for CHTTPServer connections. Overridden per-server by SetHTTP2FlowControlInitWindowSizePerConnection()."
+ },
+ {
+  "name": "@nHTTPServerHTTP2InitWindowSizePerStream",
+  "value": "1048576",
+  "description": "Default HTTP/2 per-stream flow-control initial window size in bytes for CHTTPServer connections. Overridden per-server by SetHTTP2FlowControlInitWindowSizePerStream()."
+ },
+ {
+  "name": "@nHTTPServerHTTP2MaxConcurrentStreams",
+  "value": "25",
+  "description": "Default maximum concurrent HTTP/2 streams advertised per CHTTPServer connection. Overridden per-server by SetHTTP2MaxConcurrentStreamsPerConnection()."
+ },
+ {
+  "name": "@nHTTPServerLogLevelAccessLine200",
+  "value": "3",
+  "description": "Log level to use for one-line access-log-style for each http server request returning 200"
+ },
+ {
+  "name": "@nHTTPServerLogLevelAccessLineNon200",
+  "value": "2",
+  "description": "Log level to use for one-line access-log-style for each http server request that returns != 200"
+ },
+ {
+  "name": "@nHTTPServerLogLevelDetails200",
+  "value": "4",
+  "description": "Log level to use for full details of any http server request returning 200. This will probably fill up the log if you leave it on."
+ },
+ {
+  "name": "@nHTTPServerLogLevelDetailsNon200",
+  "value": "4",
+  "description": "Log level to use for full details of any http server request returning != 200"
+ },
+ {
+  "name": "@nHTTPServerMaxPipelinedReqsPerConnection",
+  "value": "8",
+  "description": "Max outstanding pipelined reqs per connection"
+ },
+ {
+  "name": "@nHTTPServerMaxRequestHeaderBytes",
+  "value": "65536",
+  "description": "Max total bytes of header lines in a request to CHTTPServer, requests with more are rejected with 431 (HTTP/1.x) or a stream reset (HTTP/2)"
+ },
+ {
+  "name": "@nHTTPServerMaxRequestHeaders",
+  "value": "100",
+  "description": "Max header lines in a request to CHTTPServer, requests with more are rejected with 431 (HTTP/1.x) or a stream reset (HTTP/2)"
+ },
+ {
+  "name": "@nHTTPServerYieldOn100ContinueSendSecs",
+  "value": "300",
+  "description": "Seconds to yield when sending a 100 continue for purposes of telling client to send body of request"
+ },
+ {
+  "name": "@nIOCPBatchSize",
+  "value": "16",
+  "description": "Max completions an IOCP worker thread dequeues at once (1-256)"
+ },
+ {
+  "name": "@nIOCPThreadCount",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@nJobInteryieldMillisecondsAlertThreshold",
+  "value": "120",
+  "description": ""
+ },
+ {
+  "name": "@nJobInteryieldMillisecondsLogThreshold",
+  "value": "80",
+  "description": ""
+ },
+ {
+  "name": "@nJobInteryieldMillisecondsSpewThreshold",
+  "value": "500",
+  "description": ""
+ },
+ {
+  "name": "@nJobNetSendsInsaneThreshold",
+  "value": "15000",
+  "description": ""
+ },
+ {
+  "name": "@nJWTVerifiedTokenCacheSize",
+  "value": "0",
+  "description": "Number of verified JWTs to memoize so that re-presenting a token doesn't re-check its signature. 0 disables the cache."
+ },
+ {
+  "name": "@nLANPeerGroupRateLimitKbps",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@nLANPeerMaxConnections",
+  "value": "24",
+  "description": ""
+ },
+ {
+  "name": "@nLANPeerRateLimitKbps",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@nLegalDictionaryUpdateRateInSeconds",
+  "value": "600",
+  "description": ""
+ },
+ {
+  "name": "@nLogonAppInfoSkipMaxMissingPct",
+  "value": "10",
+  "description": ""
+ },
+ {
+  "name": "@nLogonAppInfoSkipWaitSec",
+  "value": "30",
+  "description": ""
+ },
+ {
+  "name": "@nNetConnectionBufferZipLevel",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "@NoPromptForPassword",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@nParentalSettingsLogLevel",
+  "value": "4",
+  "description": "Control the amount of spew written to the parental log file"
+ },
+ {
+  "name": "@nPartnerUploadFinalizeTimeoutSecs",
+  "value": "600",
+  "description": "Seconds to timeout the DRM finalize which can be slow as it involves sending to cloud storage"
+ },
+ {
+  "name": "@nProtobufArenaInitialBlockSize",
+  "value": "65536",
+  "description": "Default initial allocation size for PB arena"
+ },
+ {
+  "name": "@nProtobufArenaMaxBlockSize",
+  "value": "524288",
+  "description": "Max block allocation size for PB arena"
+ },
+ {
+  "name": "@nProtobufArenaNumberOfHeadersToShare",
+  "value": "128",
+  "description": "Number of Jobs to give a single protobuf Arena before we create a new one"
+ },
+ {
+  "name": "@nProtobufArenaNumberOfJobsToShare",
+  "value": "128",
+  "description": "Number of Jobs to give a single protobuf Arena before we create a new one"
+ },
+ {
+  "name": "@nRoamingConfigReconnectCloudSyncWindowSec",
+  "value": "7200",
+  "description": ""
+ },
+ {
+  "name": "@nScreenshotSaveMaxWidth",
+  "value": "9999",
+  "description": ""
+ },
+ {
+  "name": "@nServerRefreshRateLimitAdditional",
+  "value": "1",
+  "description": "Limits the burst number of calls per appid to refresh GMS game server lists"
+ },
+ {
+  "name": "@nServerRefreshRateLimitBurst",
+  "value": "100",
+  "description": "Limits the burst number of calls per appid to refresh GMS game server lists"
+ },
+ {
+  "name": "@nServerRefreshRateLimitInterval",
+  "value": "20",
+  "description": "Limits the burst number of calls per appid to refresh GMS game server lists"
+ },
+ {
+  "name": "@nSiteLicenseProxyCacheMaxGB",
+  "value": "100",
+  "description": "If local content cache is enabled, use up to this much disk space"
+ },
+ {
+  "name": "@nSiteLicenseProxyEnableP2P",
+  "value": "0",
+  "description": "If set, will have all connected clients join the same P2P download group"
+ },
+ {
+  "name": "@nSiteLicenseProxyPort",
+  "value": "0",
+  "description": "Local content cache: set > 0 to enable, will listen on this port"
+ },
+ {
+  "name": "@nSpewThrottleNagFrequencyMs",
+  "value": "5000",
+  "description": ""
+ },
+ {
+  "name": "@nSpewThrottlePeriodMs",
+  "value": "1000",
+  "description": ""
+ },
+ {
+  "name": "@nSpewThrottleResumeThreshold",
+  "value": "3",
+  "description": ""
+ },
+ {
+  "name": "@nSpewThrottleTriggerThreshold",
+  "value": "10",
+  "description": ""
+ },
+ {
+  "name": "@nSpewThrottleUnconditionalResumeMs",
+  "value": "5000",
+  "description": ""
+ },
+ {
+  "name": "@nSpewThrottleUnconditionalTriggerCount",
+  "value": "50",
+  "description": ""
+ },
+ {
+  "name": "@nThreadedProtobufParseMinBytes",
+  "value": "128",
+  "description": "Parse protobuf message bodies of at least this many bytes on a worker thread instead of on the job thread. 0 disables threaded parsing entirely."
+ },
+ {
+  "name": "@nThreadedProtobufParseThreads",
+  "value": "2",
+  "description": "Max worker threads in the dedicated pool used for threaded protobuf body parses (see @nThreadedProtobufParseMinBytes). Changes take effect live."
+ },
+ {
+  "name": "@PeerContentClientMaxJobs",
+  "value": "1",
+  "description": "number of peer sources used at the same time"
+ },
+ {
+  "name": "@PeerContentServerMaxClients",
+  "value": "8",
+  "description": "limit number of peers connected"
+ },
+ {
+  "name": "@PeerContentServerPort",
+  "value": "27040",
+  "description": "If peer content server, will listen on this port for TCP connections from peers"
+ },
+ {
+  "name": "@PeerContentServerRetryDelay",
+  "value": "60",
+  "description": "seconds before retrying peer content server"
+ },
+ {
+  "name": "@RunAdminInstallScriptsFromService",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@sCSDSVirtualHostHeader",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "@sForceLocalContentCache",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "@ShutdownOnFailedCommand",
+  "value": "1",
+  "description": "Exit steamcmd immediately upon any failed console command"
+ },
+ {
+  "name": "@sSiteLicenseProxyCacheDirectory",
+  "value": "appcache/slscache",
+  "description": "If local content cache is enabled, use this path for disk cache"
+ },
+ {
+  "name": "@sSiteLicenseProxyExplicitIP",
+  "value": "",
+  "description": "Local content cache: if not blank, will instruct clients to go to this IP for the content cache."
+ },
+ {
+  "name": "@sStartupScript",
+  "value": "",
+  "description": "Exec contents of this convar as a script at startup"
+ },
+ {
+  "name": "@sSteamCmdForcePlatformBitness",
+  "value": "",
+  "description": "Must be one of: [32 | 64]"
+ },
+ {
+  "name": "@sSteamCmdForcePlatformCPU",
+  "value": "",
+  "description": "Must be one of: [x86 | arm64]"
+ },
+ {
+  "name": "@sSteamCmdForcePlatformType",
+  "value": "",
+  "description": "Must be one of: [windows | macos | linux | android]"
+ },
+ {
+  "name": "@strCSNoCacheHeader",
+  "value": "no-cache",
+  "description": ""
+ },
+ {
+  "name": "@StreamClientArgs",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "@sTrustedLocalContentCacheName",
+  "value": "",
+  "description": "Set this to the machine name where a trusted local Steam download cache is hosted, and we'll use it if available."
+ },
+ {
+  "name": "@test_bAppInfoFakeOutage",
+  "value": "0",
+  "description": "Fake a PICS outage: appinfo update jobs fail, and at logon we forget the newest owned game's appinfo so logon waits on it"
+ },
+ {
+  "name": "@test_bCloudForceSyncConflict",
+  "value": "0",
+  "description": "If @test_nCloudForceSyncFailureAppID is set, then set this so that the failure case is 'file conflict' instead of generic failure"
+ },
+ {
+  "name": "@test_nCloudForceSyncFailureAppID",
+  "value": "0",
+  "description": "Set this to a non-zero App ID to test cloud sync failure. The next sync request will fail."
+ },
+ {
+  "name": "@uDownloadLANPeerPort",
+  "value": "27038",
+  "description": "If LAN p2p download enabled, will listen on this port for TCP connections from peers. Must be set consistently across all members of the group!"
+ },
+ {
+  "name": "@unMinimumShaderDownloadSizeInUI",
+  "value": "33554432",
+  "description": ""
+ },
+ {
+  "name": "@uRemoteDiscoveryPortOverride",
+  "value": "0",
+  "description": "If non-zero, will listen on this port for broadcasts instead of k_nBroadcastPort"
+ },
+ {
+  "name": "@uRemoteDiscoveryPortTransmit",
+  "value": "0",
+  "description": "If non-zero, will transmit outgoing broadcasts on this port instead of on the listen port"
+ },
+ {
+  "name": "@voice_minabs",
+  "value": "0.15",
+  "description": ""
+ },
+ {
+  "name": "@voice_minavg",
+  "value": "1.0",
+  "description": ""
+ },
+ {
+  "name": "@voice_spew_activity_check",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "@WatchdogThreadPercentReport",
+  "value": "5",
+  "description": ""
+ },
+ {
+  "name": "AlwaysCustomizeOnBadExit",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "appcloudsessions",
+  "value": "all",
+  "description": ""
+ },
+ {
+  "name": "app_force_preload",
+  "value": "0",
+  "description": "force this app into preload mode"
+ },
+ {
+  "name": "app_info_http_min",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "app_info_http_num_sockets",
+  "value": "8",
+  "description": ""
+ },
+ {
+  "name": "AsyncFileIOAlternateReadWrite",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "AsyncFileIODisableWrite",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "AsyncFileIOExpectOutstandingIO",
+  "value": "6",
+  "description": ""
+ },
+ {
+  "name": "AsyncFileIOMaxPendingWin32",
+  "value": "256",
+  "description": ""
+ },
+ {
+  "name": "AsyncFileIOReadHandleCache",
+  "value": "64",
+  "description": ""
+ },
+ {
+  "name": "AsyncFileIOWriteHandleCache",
+  "value": "64",
+  "description": ""
+ },
+ {
+  "name": "batterycharging",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "batterypercent",
+  "value": "-1",
+  "description": ""
+ },
+ {
+  "name": "batterytime",
+  "value": "-1",
+  "description": ""
+ },
+ {
+  "name": "bBroadcastAlwaysUploadThumbnails",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bCheckUGCIntegrity",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bClientConvar601DEACE",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bClientPingCSesForCellID",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "bCloudAcceptUnexpectedAutoCloudFileChanges",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bDelayGameUpdatesOnBeta",
+  "value": "0",
+  "description": "Should we do scheduling of updates on Steam Beta? If not, they'll all be ASAP"
+ },
+ {
+  "name": "bDepotDeltaPatchUseAPI",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bDepotUseSparseFiles",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bDisableTenFootOverlay",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "bEnableMHRCAsyncFileReadLog",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "bEnableSubscribedFileListCache",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bFinishStagedDepotVersions",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bInstallscriptReports",
+  "value": "1",
+  "description": "send reports about broken install scripts"
+ },
+ {
+  "name": "bPrefetchDownloadDetails",
+  "value": "1",
+  "description": "Prefetch download size before actual update happens"
+ },
+ {
+  "name": "broadcast_upload_drop_sec",
+  "value": "6",
+  "description": ""
+ },
+ {
+  "name": "broadcast_upload_update_sec",
+  "value": "3",
+  "description": ""
+ },
+ {
+  "name": "bShaderAllowReplay",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bShaderAllowReplayOnNVIDIA",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bShaderAlwaysProcessWhenRunningGame",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "bShaderCacheDownloads",
+  "value": "1",
+  "description": "Allow to download shader cache depots"
+ },
+ {
+  "name": "bShaderDepotNative",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bShaderEnableCacheManagement",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bShaderEnableFossilizeLayer",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bShaderEnableUpload",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bShaderFossilizeFastMerge",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bShaderPrecompiledCache",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bShaderSerializeDriverQuery",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bShaderVerboseLogs",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "bSingleFileUpdateMode",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bSteam3LimitedUserEnable",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bSteamLoaderEnable",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "bVerifyAllDownloads",
+  "value": "0",
+  "description": "Verify all files after downloading an update"
+ },
+ {
+  "name": "bVerifyAllInstalled",
+  "value": "0",
+  "description": "Verify all installed files before installing an update"
+ },
+ {
+  "name": "cAppUpdateWorkingSetMB",
+  "value": "256",
+  "description": ""
+ },
+ {
+  "name": "cChunkValidationMaxLog",
+  "value": "100",
+  "description": ""
+ },
+ {
+  "name": "cFileValidationMaxLog",
+  "value": "100",
+  "description": ""
+ },
+ {
+  "name": "ClientConnectTokenBucketEnable",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "cMaxDecryptThreadsOverride",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "controller_base_rotation_angle",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "controller_debug_triton_wireless",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "controller_edge_cutoff",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "controller_gyro_x_scale",
+  "value": "16000",
+  "description": ""
+ },
+ {
+  "name": "controller_idle_poll_interval",
+  "value": "50000",
+  "description": "SteamInput Idle Polling interval in microseconds. Default 50,000us = 20hz"
+ },
+ {
+  "name": "controller_jerk_low_pass_filter_rate",
+  "value": "4",
+  "description": "How quickly the low pass filter chases the raw gyro jerk value."
+ },
+ {
+  "name": "controller_jerk_threshold",
+  "value": "500",
+  "description": "The amount of Gyro Jerk (gyro change per second) required to create a Controller Jerk count. Note, only available on SteamDeck/Neptune/Galileo"
+ },
+ {
+  "name": "controller_jerk_threshold_debug",
+  "value": "0",
+  "description": "Debug spew to tell us the current \"Jerk\" value coming from the accelerometer"
+ },
+ {
+  "name": "controller_jerk_throttle",
+  "value": "2",
+  "description": "(Hz) The maximum callback rate for Controller Jerk Events."
+ },
+ {
+  "name": "controller_min_activation_time",
+  "value": "0.0333",
+  "description": ""
+ },
+ {
+  "name": "controller_momentum_min_vel",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "controller_momentum_num_excluded_samples",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "controller_momentum_num_included_samples",
+  "value": "5",
+  "description": ""
+ },
+ {
+  "name": "controller_poll_state",
+  "value": "-1",
+  "description": ""
+ },
+ {
+  "name": "controller_rate",
+  "value": "2000",
+  "description": "SteamInput Active Polling interval in microseconds. Default 2000us = 500hz"
+ },
+ {
+  "name": "controller_simulate_trackpad",
+  "value": "0",
+  "description": "Simulate a trackpad swipe on the right trackpad when the left pad is touched"
+ },
+ {
+  "name": "controller_spew_level",
+  "value": "3",
+  "description": ""
+ },
+ {
+  "name": "countrycode",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "cPreallocateMinimumSizeKB",
+  "value": "256",
+  "description": ""
+ },
+ {
+  "name": "csecManifestDownloadTimeout",
+  "value": "120",
+  "description": ""
+ },
+ {
+  "name": "deck_mouse_haptic_tick_dist",
+  "value": "9000",
+  "description": ""
+ },
+ {
+  "name": "deck_mouse_leftside_filter",
+  "value": "30500",
+  "description": ""
+ },
+ {
+  "name": "DepotDeltaPatches",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "DepotDownloadProgressTimeout",
+  "value": "120",
+  "description": ""
+ },
+ {
+  "name": "DepotMinWriteGapSizeMB",
+  "value": "64",
+  "description": ""
+ },
+ {
+  "name": "DepotReconstructionBadChunk",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "DepotReconstructionForceGenericIO",
+  "value": "",
+  "description": ""
+ },
+ {
+  "name": "DepotReconstructionLowPrio",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "DepotReconstructionNumIOThreads",
+  "value": "32",
+  "description": ""
+ },
+ {
+  "name": "DepotUseAlternatingReadWrite",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "developer",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "force_software_gyro_drift_correction",
+  "value": "0",
+  "description": "0: Only use software drift calibration based on controller capabilities. 1: Any controllers with IMUs will be forced to use the standard software drift calibration."
+ },
+ {
+  "name": "grip_sense_haptic_test",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "grip_sense_haptic_test_repeats",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "grip_sense_haptic_test_strength",
+  "value": "125",
+  "description": ""
+ },
+ {
+  "name": "gyro_auto_detect_polling_rate",
+  "value": "1",
+  "description": "Wired Connections only. 0: Legacy Mode. Known to be buggy with Blitz 2 and other controllers set to 1000hz+. 1: If SDL3 sensor delta time is zero, or unexpected sensor timings are detected, fall back on packet-rate based estimation of polling rate (if outside a margin of error: gyro_sensor_margin_of_error_pct). 2: Exclusively use packet-rate based estimation of polling rate."
+ },
+ {
+  "name": "gyro_calibration_duration_automatic",
+  "value": "5.0",
+  "description": "Duration in seconds required to calibrate gyro drift outside of manual calibration. Warning: Short calibration times are more likely to result in false positive anti-drift solutions."
+ },
+ {
+  "name": "gyro_calibration_duration_manual",
+  "value": "5.0",
+  "description": "Duration in second of manual gyro drift calibration. Longer durations make for more accurate drift corrections."
+ },
+ {
+  "name": "gyro_calibration_duration_manual_timeout",
+  "value": "30.0",
+  "description": "Duration before manual gyro drift calibration times out, and returns to calibrating the noise tolerance."
+ },
+ {
+  "name": "gyro_calibration_duration_stationary",
+  "value": "5.0",
+  "description": "Duration in second of gyro noise tolerance calibration."
+ },
+ {
+  "name": "gyro_debug_gyro_speed_vs_quaternion_speed",
+  "value": "0",
+  "description": "0: Off. 1: Spew the gyro speed and the extracted quaternion rotation speed"
+ },
+ {
+  "name": "gyro_debug_hardware_vs_mode_time",
+  "value": "0",
+  "description": "0: Off. 1: Spew the hardware delta time vs. the platform delta time."
+ },
+ {
+  "name": "gyro_debug_sensor_timings",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "gyro_drift_calibration_debug",
+  "value": "0",
+  "description": "Display which sensor readings (accelerometer or gyroscope) are restarting the drift calibration due to their noise being bigger than noise tolerance."
+ },
+ {
+  "name": "gyro_drift_correction_enabled",
+  "value": "1",
+  "description": "Turn on/off software gyro anti-drift correction."
+ },
+ {
+  "name": "gyro_drift_detection_debug",
+  "value": "0",
+  "description": "Spew information about how far the gyro has deflected over time."
+ },
+ {
+  "name": "gyro_drift_detection_duration",
+  "value": "30.0",
+  "description": "How long we sample for before triggering a calibration warning. Seconds."
+ },
+ {
+  "name": "gyro_drift_detection_min_deflection",
+  "value": "270.0",
+  "description": "The minimum degrees of deflection we must have turned through to detect a drift event. This intentionally higher than rotations we'd expect from regular use."
+ },
+ {
+  "name": "gyro_drift_detection_min_drift_rate",
+  "value": "0.1",
+  "description": "The minimum degrees per second we consider to be gyro drift. i.e. if we notice the gyroscope has drifted at higher than this rate, it could be drifting noticeably."
+ },
+ {
+  "name": "gyro_filter_enabled",
+  "value": "1",
+  "description": "Enable (Pseudo) One Euro Filter to internal gyro quaternion. This reduces low level sensor noise and hand shake."
+ },
+ {
+  "name": "gyro_filter_max_speed",
+  "value": "16.0",
+  "description": "Above this gyro rotation speed (degrees/second) we apply min (zero) smoothing."
+ },
+ {
+  "name": "gyro_filter_min_speed",
+  "value": "2",
+  "description": "Below this gyro rotation speed (degrees/second) we apply max smoothing (low pass filter)."
+ },
+ {
+  "name": "gyro_filter_smoothness",
+  "value": "75",
+  "description": "Smoothing amount for low pass filter. 1 is TOO smoothed (barely responding). 100 is barely smoothed."
+ },
+ {
+  "name": "gyro_force_handheld_orientation",
+  "value": "0",
+  "description": "0: Auto. 1: Force Controller to be \"HandHeld\" orientation, like SteamDeck (tilt in pitch by 90 degrees so that \"Yaw\" is \"Through the Screen\". 2: Force Controller to be \"Standalone\" controller like Steam Controller, where \"Yaw\" is \"Through Sticks\"."
+ },
+ {
+  "name": "gyro_force_sensor_rate",
+  "value": "0",
+  "description": "If zero, cull suspected bad sensor data (can result in a loss of natural sensitivity). If not zero, ignore IMU sensor timing and use fixed rate instead. Measured in HZ. Common values: 250hz (PS5), 250hz (PS4), 200hz (Nintendo Switch)"
+ },
+ {
+  "name": "gyro_handheld_pitch_offset",
+  "value": "90",
+  "description": "When in handheld mode, how far we tilt the gyro quaternion before processing. This affects only the \"Gyro to Mouse\" and \"Gyro to JoystickCamera\" modes. And only affects Yaw, Roll, Yaw + Roll, and Laser Pointer 3DOF to 2D conversion styles within those modes. Player Space and World Space are controller affordance agnostic."
+ },
+ {
+  "name": "gyro_haptic_probe_enabled",
+  "value": "0",
+  "description": "0: Off. 1: Try new gyro mode. Config must have haptic level set to something other than \"off"
+ },
+ {
+  "name": "gyro_haptic_probe_max_pulse",
+  "value": "100",
+  "description": "How loud the grip effect gets at max speed"
+ },
+ {
+  "name": "gyro_haptic_probe_max_speed",
+  "value": "360.0",
+  "description": "Highest speed for haptic probe movement. Degrees per second."
+ },
+ {
+  "name": "gyro_haptic_probe_min_pulse",
+  "value": "20",
+  "description": "How loud the grip effect gets at max speed"
+ },
+ {
+  "name": "gyro_haptic_probe_min_speed",
+  "value": "0.125",
+  "description": "Lowest speed for haptic probe movement. Degrees per second."
+ },
+ {
+  "name": "gyro_haptic_probe_offset_scale",
+  "value": "0.65",
+  "description": "How far to spread the haptic probe set is spread out. 0 = ontop of each other. 1 = 1 degree separation."
+ },
+ {
+  "name": "gyro_haptic_probe_types",
+  "value": "3",
+  "description": "0: None. 1: Trackpad Only. 2: Rumble Only. 3: Both"
+ },
+ {
+  "name": "gyro_precision_speed",
+  "value": "0.75",
+  "description": ""
+ },
+ {
+  "name": "gyro_precision_speed_enabled",
+  "value": "1",
+  "description": "Enable linear response multiplier to speeds below the value set in the \"Gyro To...\" modes. This applies itself to the remaining speed after the gyro speed deadzone has been applied."
+ },
+ {
+  "name": "gyro_prediction_correction_speed_max",
+  "value": "180.0",
+  "description": "Above this speed (degrees per second) there is full correction of the predicted quaternion toward the \"ground truth\" quaternion. Note this will still be gradual correction, and only in the shared direction of user rotation and the correction required."
+ },
+ {
+  "name": "gyro_prediction_correction_speed_min",
+  "value": "30.0",
+  "description": "Below this speed (degrees per second) there is no correction of the predicted quaternion toward the \"ground truth\" quaternion."
+ },
+ {
+  "name": "gyro_prediction_enabled",
+  "value": "1",
+  "description": "Enable extrapolation of rotation using the last known gyro speed. This is important to avoid staggered signals over blue tooth, but generally upgrades gyros that run lower than 500hz. The extrapolated quaternion will correct back toward the \"ground truth\" quaternion when the speed exceeds."
+ },
+ {
+  "name": "gyro_raw_deadzone",
+  "value": "6.0",
+  "description": "Legacy deadzoning for gyro signal. Only affects \"As Mouse\" and its derivative modes."
+ },
+ {
+  "name": "gyro_sensor_margin_of_error_pct",
+  "value": "25",
+  "description": "If gyro_auto_detect_polling_rate is set to mode 2, use this +/- X% value as the acceptable margin of error before falling back on packet-rate based estimation of polling rate."
+ },
+ {
+  "name": "gyro_speed_deadzone",
+  "value": "0.5",
+  "description": ""
+ },
+ {
+  "name": "gyro_speed_deadzone_enabled",
+  "value": "1",
+  "description": "Enable the minimum speed required to update the gyroscope response."
+ },
+ {
+  "name": "gyro_stationary_calibration_debug",
+  "value": "0",
+  "description": "Display which sensor readings (accelerometer or gyroscope) are restarting the tolerance calibration due to their noise being too large."
+ },
+ {
+  "name": "gyro_to_joystick_camera_raw",
+  "value": "1",
+  "description": "Used to test old Gyro to joystick Camera processing pipeline (1) against old (0)."
+ },
+ {
+  "name": "gyro_to_joystick_camera_relax",
+  "value": "0",
+  "description": "Low pass filter on the output to help lower FPS games. Needs more thought."
+ },
+ {
+  "name": "gyro_use_polling_time_for_prediction",
+  "value": "1",
+  "description": "Use the main loop's cached time as opposed to a fresh sample. Just for A/B testing."
+ },
+ {
+  "name": "g_RumbleRepeatAfterDelaySeconds",
+  "value": "0.050",
+  "description": ""
+ },
+ {
+  "name": "g_RumbleSustainTimeSeconds",
+  "value": "10",
+  "description": ""
+ },
+ {
+  "name": "haptic_click_gain_modifier",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "haptic_intensity",
+  "value": "8000",
+  "description": ""
+ },
+ {
+  "name": "haptic_intensity_old",
+  "value": "2500",
+  "description": ""
+ },
+ {
+  "name": "haptic_new",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "haptic_off_divisor",
+  "value": "5.0f",
+  "description": ""
+ },
+ {
+  "name": "haptic_tick_gain_modifier",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "ibex_mouse_leftside_filter",
+  "value": "32500",
+  "description": ""
+ },
+ {
+  "name": "ibex_rumble_deadzone",
+  "value": "635",
+  "description": ""
+ },
+ {
+  "name": "lenovo_hook_filter",
+  "value": "31500",
+  "description": ""
+ },
+ {
+  "name": "log_files_always_flush",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "log_matchmaking_callbacks",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "MergeCapReprocess_minutes",
+  "value": "480",
+  "description": ""
+ },
+ {
+  "name": "mic_autogain",
+  "value": "16000",
+  "description": "automatic gain control level for microphone input"
+ },
+ {
+  "name": "mic_inputfile",
+  "value": "",
+  "description": "causes voice data to be read from the specified file instead of from the microphone"
+ },
+ {
+  "name": "mic_outputfile",
+  "value": "",
+  "description": "causes microphone data to be written out to the specified file"
+ },
+ {
+  "name": "musiclogging",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "nBroadcastSessionMaxDropFrames",
+  "value": "100",
+  "description": ""
+ },
+ {
+  "name": "nClientBackgroundAutoUpdateLessRecentlyPlayedThresholdHours",
+  "value": "168",
+  "description": "If you've played the game more recently than this, we'll schedule the background update sooner."
+ },
+ {
+  "name": "nClientBackgroundAutoUpdateNotPlayedTimeSpreadDays",
+  "value": "14",
+  "description": "If the user hasn't played this game in a while, pick a morning up to this many days out to update."
+ },
+ {
+  "name": "nClientBackgroundAutoUpdateRecentlyPlayedThresholdHours",
+  "value": "72",
+  "description": "If you've played the game more recently than this, we'll schedule the background update sooner."
+ },
+ {
+  "name": "nClientBackgroundAutoUpdateTargetHour",
+  "value": "6",
+  "description": "Target hour, in local time, for auto-scheduled app updates. Will be spread around this point via the convar below."
+ },
+ {
+  "name": "nClientBackgroundAutoUpdateTimeSpreadMinutes",
+  "value": "360",
+  "description": "Spread of time around the above target hour - this is the +/- 2-sigma window, so half this on either side."
+ },
+ {
+  "name": "nCloudFileCompressionMinFileSizeKB",
+  "value": "16",
+  "description": ""
+ },
+ {
+  "name": "nCloudFileCompressionMinFileSizeKBSharedFile",
+  "value": "128",
+  "description": ""
+ },
+ {
+  "name": "nCloudFileCompressionPercentageMin",
+  "value": "10",
+  "description": ""
+ },
+ {
+  "name": "nCloudFileCompressionPercentageMinSharedFile",
+  "value": "50",
+  "description": ""
+ },
+ {
+  "name": "nCloudUploadMinIntervalSec",
+  "value": "1800",
+  "description": ""
+ },
+ {
+  "name": "nCloudUploadNetworkTimeoutSeconds",
+  "value": "400",
+  "description": ""
+ },
+ {
+  "name": "nContentDownloadsToOtherDrive",
+  "value": "1",
+  "description": "Allow to download updates to other drives then install folder is on"
+ },
+ {
+  "name": "nContentStatsReportInterval",
+  "value": "72",
+  "description": "In Hours"
+ },
+ {
+  "name": "nDepotSaveCorruptChunks",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "net_incomingcheck",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "net_maxresendsperframe",
+  "value": "32",
+  "description": ""
+ },
+ {
+  "name": "nPeerContentDefaultMode",
+  "value": "1",
+  "description": "0 = off, 1 = only me, 2 = only friends, 3 = anyone"
+ },
+ {
+  "name": "nProductInfoUpdateInterval",
+  "value": "900",
+  "description": ""
+ },
+ {
+  "name": "nRichPresenceUploadThrottleSecs",
+  "value": "5",
+  "description": ""
+ },
+ {
+  "name": "p2p_connecttimeout",
+  "value": "15",
+  "description": ""
+ },
+ {
+  "name": "p2p_unusedtimeout",
+  "value": "120",
+  "description": ""
+ },
+ {
+  "name": "sc_kalman_a_vel",
+  "value": "1.0",
+  "description": ""
+ },
+ {
+  "name": "sc_kalman_fastq",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "sc_kalman_h_vel",
+  "value": "1.0",
+  "description": ""
+ },
+ {
+  "name": "sc_kalman_q_vel",
+  "value": "2.0",
+  "description": ""
+ },
+ {
+  "name": "sc_kalman_repeated_sample",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "sc_kalman_r_vel",
+  "value": "2.0",
+  "description": ""
+ },
+ {
+  "name": "sc_kalman_slowq",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "sDepotDownloadFileFilter",
+  "value": "",
+  "description": "only download matching files, eg *.exe;*.dll"
+ },
+ {
+  "name": "serverbrowser_query_by_steamid_through_steam",
+  "value": "1",
+  "description": "Query servers we have no IP for (e.g. SDR) by SteamID through Steam"
+ },
+ {
+  "name": "spew_controller_loss",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "steam_controller_force_oobe",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "testappcloudpaths",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "triton_imu_sensortime_log",
+  "value": "0",
+  "description": "Spew the triton IMU sensor timings to console."
+ },
+ {
+  "name": "UGCCDNReportPct",
+  "value": "100",
+  "description": ""
+ },
+ {
+  "name": "ugc_query_default_cache_time",
+  "value": "600",
+  "description": ""
+ },
+ {
+  "name": "ugc_query_max_get_details",
+  "value": "2000",
+  "description": ""
+ },
+ {
+  "name": "unShaderBackgroundProcessingThreads",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "unShaderHighPriorityProcessingThreads",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "unShaderHitCacheGeneration",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "unShaderMaxHeadersPerMessage",
+  "value": "1024",
+  "description": ""
+ },
+ {
+  "name": "unShaderMaxUploadMessageSizeKb",
+  "value": "256",
+  "description": ""
+ },
+ {
+  "name": "voice_api_optimalrate",
+  "value": "24000",
+  "description": ""
+ },
+ {
+  "name": "voice_autogain",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "voice_fakeloss",
+  "value": "0",
+  "description": ""
+ },
+ {
+  "name": "voice_outputdevice",
+  "value": "0",
+  "description": "0=>Miles 1=>XAudio2"
+ },
+ {
+  "name": "voice_outputfile",
+  "value": "",
+  "description": "causes output from voice system to be written out to the specified file"
+ },
+ {
+  "name": "voice_preprocess",
+  "value": "0",
+  "description": "enables voice cleanup on incoming microphone data"
+ },
+ {
+  "name": "voice_quality",
+  "value": "4",
+  "description": ""
+ },
+ {
+  "name": "voice_resample_quality",
+  "value": "1",
+  "description": ""
+ },
+ {
+  "name": "voice_silk_bitrate",
+  "value": "30000",
+  "description": ""
+ },
+ {
+  "name": "workshop_items_cache_days",
+  "value": "14",
+  "description": ""
+ },
+ {
+  "name": "workshop_items_full_check_interval",
+  "value": "86400",
+  "description": ""
+ },
+ {
+  "name": "workshop_items_update_interval",
+  "value": "2700",
+  "description": ""
+ }
+]

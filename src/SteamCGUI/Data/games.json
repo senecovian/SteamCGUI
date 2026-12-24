@@ -1,0 +1,18 @@
+[
+ {"appId":4000,"name":"Garry's Mod","folder":"garrysmod/addons","format":"gma"},
+ {"appId":294100,"name":"RimWorld","folder":"Mods","format":"folder"},
+ {"appId":440,"name":"Team Fortress 2","folder":"tf/custom","format":"folder"},
+ {"appId":550,"name":"Left 4 Dead 2","folder":"left4dead2/addons","format":"files","extensions":[".vpk"]},
+ {"appId":620,"name":"Portal 2","folder":"portal2/maps/workshop","format":"folder"},
+ {"appId":108600,"name":"Project Zomboid","folder":"@home/Zomboid/mods","format":"zomboid"},
+ {"appId":107410,"name":"Arma 3","folder":"Mods","format":"folder"},
+ {"appId":211820,"name":"Starbound","folder":"mods","format":"files","extensions":[".pak"]},
+ {"appId":219740,"name":"Don't Starve","folder":"mods","format":"folder"},
+ {"appId":322330,"name":"Don't Starve Together","folder":"mods","format":"folder"},
+ {"appId":268500,"name":"XCOM 2","folder":"XComGame/Mods","format":"folder"},
+ {"appId":1281930,"name":"tModLoader","folder":"@documents/My Games/Terraria/tModLoader/Mods","format":"files","extensions":[".tmod"]},
+ {"appId":227300,"name":"Euro Truck Simulator 2","folder":"@documents/Euro Truck Simulator 2/mod","format":"files","extensions":[".scs",".zip"]},
+ {"appId":270880,"name":"American Truck Simulator","folder":"@documents/American Truck Simulator/mod","format":"files","extensions":[".scs",".zip"]},
+ {"appId":244850,"name":"Space Engineers","folder":"@roaming/SpaceEngineers/Mods","format":"folder"},
+ {"appId":431960,"name":"Wallpaper Engine","folder":"projects/backup","format":"folder"}
+]

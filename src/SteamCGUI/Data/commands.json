@@ -1,0 +1,1610 @@
+[
+ {
+  "name": "login",
+  "category": "Account",
+  "description": "<username> [<password>] [<Steam guard code>] - login to Steam",
+  "parameters": [
+   {
+    "name": "User name",
+    "type": "text",
+    "default": "anonymous"
+   },
+   {
+    "name": "Password",
+    "type": "secret",
+    "optional": true
+   },
+   {
+    "name": "Steam Guard code",
+    "type": "secret",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "logon",
+  "category": "Account",
+  "description": "see 'login'",
+  "parameters": [
+   {
+    "name": "User name",
+    "type": "text",
+    "default": "anonymous"
+   },
+   {
+    "name": "Password",
+    "type": "secret",
+    "optional": true
+   },
+   {
+    "name": "Steam Guard code",
+    "type": "secret",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "login_offline",
+  "category": "Account",
+  "description": "<username> - login to Steam in offline mode",
+  "parameters": [
+   {
+    "name": "User name",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "name": "login_with_pat",
+  "category": "Account",
+  "description": "file <file> | env <variable_name> - login to Steam using a persistent access token, read from a file or environment variable",
+  "parameters": [
+   {
+    "name": "Source",
+    "type": "choice",
+    "choices": [
+     "file",
+     "env"
+    ],
+    "default": "file"
+   },
+   {
+    "name": "File or variable name",
+    "type": "file"
+   }
+  ]
+ },
+ {
+  "name": "logoff",
+  "category": "Account",
+  "description": "Disconnect from Steam and revoke saved login information",
+  "confirm": true
+ },
+ {
+  "name": "logout",
+  "category": "Account",
+  "description": "Disconnect from Steam and revoke saved login information",
+  "confirm": true
+ },
+ {
+  "name": "clear_credentials",
+  "category": "Account",
+  "description": "Clear cached credentials for current user. The next login will require authentication including an email or mobile confirmation.",
+  "confirm": true
+ },
+ {
+  "name": "set_steam_guard_code",
+  "category": "Account",
+  "description": "<code> - authorize this computer by adding the Steam Guard email code",
+  "parameters": [
+   {
+    "name": "Code",
+    "type": "secret"
+   }
+  ]
+ },
+ {
+  "name": "info",
+  "category": "Account",
+  "description": "Dump various Steam info"
+ },
+ {
+  "name": "licenses_print",
+  "category": "Account",
+  "description": "display users's Steam3 licenses"
+ },
+ {
+  "name": "licenses_for_app",
+  "category": "Account",
+  "description": "<appid> : shows active licenses for appid",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "package_info_print",
+  "category": "Account",
+  "description": "Dumps package info for packageID",
+  "parameters": [
+   {
+    "name": "Package ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "user_friends",
+  "category": "Account",
+  "description": "Dumps list of friends"
+ },
+ {
+  "name": "app_license_request",
+  "category": "Account",
+  "description": "<AppID> - Requests a free licenses for this app if not already owned.",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "apps_installed",
+  "category": "Apps",
+  "description": ""
+ },
+ {
+  "name": "apps_running",
+  "category": "Apps",
+  "description": "displays information about running games tracked by Steam"
+ },
+ {
+  "name": "app_update",
+  "category": "Apps",
+  "description": "app_update <appid> [-validate] [-language <lang>] [-beta <betaname>] [-betapassword <pwd>] make sure a Steam application is up-to-date",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Validate",
+    "type": "switch",
+    "optional": true,
+    "flag": "-validate"
+   },
+   {
+    "name": "Language",
+    "type": "text",
+    "optional": true,
+    "flag": "-language"
+   },
+   {
+    "name": "Beta branch",
+    "type": "text",
+    "optional": true,
+    "flag": "-beta"
+   },
+   {
+    "name": "Beta password",
+    "type": "secret",
+    "optional": true,
+    "flag": "-betapassword"
+   }
+  ]
+ },
+ {
+  "name": "app_update_cancel",
+  "category": "Apps",
+  "description": "<EAppUpdateError>",
+  "parameters": [
+   {
+    "name": "Update error",
+    "type": "number",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "app_update_status",
+  "category": "Apps",
+  "description": "app_update_status [appId]",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "app_status",
+  "category": "Apps",
+  "description": "app_status <appId>",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "app_dlc_status",
+  "category": "Apps",
+  "description": "app_status <appId> <dlcId>",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "DLC ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "app_uninstall",
+  "category": "Apps",
+  "description": "<appId>",
+  "confirm": true,
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "app_launch",
+  "category": "Apps",
+  "description": "<appId> [LaunchOptionIndex] [Arguments] - starts app without waiting to finish",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Launch option index",
+    "type": "number",
+    "optional": true
+   },
+   {
+    "name": "Arguments",
+    "type": "raw",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "app_run",
+  "category": "Apps",
+  "description": "<appId> [LaunchOptionIndex] [Arguments] - starts app and waits until finished",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Launch option index",
+    "type": "number",
+    "optional": true
+   },
+   {
+    "name": "Arguments",
+    "type": "raw",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "app_stop",
+  "category": "Apps",
+  "description": "<appid> [force:0|1] stop this running app",
+  "confirm": true,
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Force",
+    "type": "choice",
+    "optional": true,
+    "choices": [
+     "0",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "app_installed_files",
+  "category": "Apps",
+  "description": "<AppID>",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "app_install_script",
+  "category": "Apps",
+  "description": "<AppID> [uninstall:0|1]- Runs app install script.",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Uninstall",
+    "type": "choice",
+    "optional": true,
+    "choices": [
+     "0",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "app_set_config",
+  "category": "Apps",
+  "description": "<AppID> <key> <value> - sets a config value for given app.",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Key",
+    "type": "text"
+   },
+   {
+    "name": "Value",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "name": "app_backup",
+  "category": "Apps",
+  "description": "<appid> <target folder> [max folder size MB]",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Target folder",
+    "type": "folder"
+   },
+   {
+    "name": "Maximum folder size (MB)",
+    "type": "number",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "app_delay_update",
+  "category": "Apps",
+  "description": "<appid> <seconds> force delay update",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Seconds",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "app_debug_install",
+  "category": "Apps",
+  "description": "<appId> [<path>] - app debug install",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Path",
+    "type": "folder",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "set_app_beta_password",
+  "category": "Apps",
+  "description": "set_app_beta_password <appid> -beta <name> -betapassword <pwd>  -- opt-in to the app beta with the given password",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Beta branch",
+    "type": "text",
+    "flag": "-beta"
+   },
+   {
+    "name": "Beta password",
+    "type": "secret",
+    "flag": "-betapassword"
+   }
+  ]
+ },
+ {
+  "name": "force_install_dir",
+  "category": "Apps",
+  "description": "force_install_dir <directory>",
+  "parameters": [
+   {
+    "name": "Directory",
+    "type": "folder"
+   }
+  ]
+ },
+ {
+  "name": "library_folder_list",
+  "category": "Apps",
+  "description": "list all mounted Steam volumes"
+ },
+ {
+  "name": "timed_trial_status",
+  "category": "Apps",
+  "description": "timed_trial_status <appId> : show time trial app status",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "timed_trial_add_playtime",
+  "category": "Apps",
+  "description": "timed_trial_add_playtime <appId> <seconds>: add trial app playtime (developer only)",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Seconds",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "timed_trial_reset_playtime",
+  "category": "Apps",
+  "description": "timed_trial_reset_playtime <appId> : reset trial app playtime (developer only)",
+  "confirm": true,
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "app_info_print",
+  "category": "App info",
+  "description": "app_info_print <appid> [section] : print app info for appID",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Section",
+    "type": "text",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "app_info_request",
+  "category": "App info",
+  "description": "<AppID> - Issue an appinfo request for the given appid. Does not wait for results from the server.",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "app_info_update",
+  "category": "App info",
+  "description": "[0|1] : trigger app info update, optionally for update all",
+  "parameters": [
+   {
+    "name": "All apps",
+    "type": "choice",
+    "optional": true,
+    "choices": [
+     "0",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "app_info_find",
+  "category": "App info",
+  "description": "Find apps with a certain appinfo value set, eg 'common/type media'. * is any.",
+  "parameters": [
+   {
+    "name": "Key path",
+    "type": "text"
+   },
+   {
+    "name": "Value",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "name": "download_depot",
+  "category": "Content",
+  "description": "download_depot <appid> <depotid> [<target manifestid>] [<delta manifestid>] [<destination folder>]: download a single depot",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Depot ID",
+    "type": "number"
+   },
+   {
+    "name": "Target manifest ID",
+    "type": "number",
+    "optional": true
+   },
+   {
+    "name": "Delta manifest ID",
+    "type": "number",
+    "optional": true
+   },
+   {
+    "name": "Destination folder",
+    "type": "folder",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "download_item",
+  "category": "Content",
+  "description": "download_item <appid> <PublishedFileId> : download a workshop item directly",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Published file ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "download_chunk",
+  "category": "Content",
+  "description": "download_chunk <appid> <depotid> <sha>: download a single chunk from a depot",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Depot ID",
+    "type": "number"
+   },
+   {
+    "name": "SHA",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "name": "download_sources",
+  "category": "Content",
+  "description": "Dumps list of download sources"
+ },
+ {
+  "name": "get_download_throttle",
+  "category": "Content",
+  "description": ""
+ },
+ {
+  "name": "set_download_throttle",
+  "category": "Content",
+  "description": "set_download_throttle <kbps> <bPersistent = false>",
+  "parameters": [
+   {
+    "name": "Limit (kbps)",
+    "type": "number"
+   },
+   {
+    "name": "Persistent",
+    "type": "choice",
+    "optional": true,
+    "choices": [
+     "false",
+     "true"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "manifest_dump",
+  "category": "Content",
+  "description": "<filename> [0|1: include chunks]",
+  "parameters": [
+   {
+    "name": "Manifest file",
+    "type": "file"
+   },
+   {
+    "name": "Include chunks",
+    "type": "choice",
+    "optional": true,
+    "choices": [
+     "0",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "patch_dump",
+  "category": "Content",
+  "description": "<filename> <depotid>",
+  "parameters": [
+   {
+    "name": "Patch file",
+    "type": "file"
+   },
+   {
+    "name": "Depot ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "verify_vpk",
+  "category": "Content",
+  "description": "verify_vpk <datafile> : verifies content of given VPK",
+  "parameters": [
+   {
+    "name": "VPK file",
+    "type": "file"
+   }
+  ]
+ },
+ {
+  "name": "verify_chunk_store",
+  "category": "Content",
+  "description": "verify_chunk_store <appid> <depotid> <datafile> : run app depot build as specified in appbuildfile",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Depot ID",
+    "type": "number"
+   },
+   {
+    "name": "Data file",
+    "type": "file"
+   }
+  ]
+ },
+ {
+  "name": "peer_content_server_status",
+  "category": "Content",
+  "description": "Dumps status of peer content server"
+ },
+ {
+  "name": "workshop_download_item",
+  "category": "Workshop",
+  "description": "workshop_download_item <appid> <PublishedFileId> : download an item using the workshop system",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Published file ID",
+    "type": "number"
+   },
+   {
+    "name": "Validate",
+    "type": "switch",
+    "optional": true,
+    "flag": "validate"
+   }
+  ]
+ },
+ {
+  "name": "workshop_status",
+  "category": "Workshop",
+  "description": "workshop_status <appId>",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "workshop_build_item",
+  "category": "Workshop",
+  "description": "workshop_build_item <build config filename> : build a workshop item",
+  "parameters": [
+   {
+    "name": "Build config file",
+    "type": "file"
+   }
+  ]
+ },
+ {
+  "name": "workshop_create_legacy_item",
+  "category": "Workshop",
+  "description": "workshop_create_legacy_item <appid> <workshop file> : build a legacy workshop item",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Workshop file",
+    "type": "file"
+   }
+  ]
+ },
+ {
+  "name": "run_app_build",
+  "category": "Build",
+  "description": "run_app_build [-preview] [-desc <text>] <appbuildfile> : run app depot build as specified in appbuildfile",
+  "parameters": [
+   {
+    "name": "Preview only",
+    "type": "switch",
+    "optional": true,
+    "flag": "-preview"
+   },
+   {
+    "name": "Description",
+    "type": "text",
+    "optional": true,
+    "flag": "-desc"
+   },
+   {
+    "name": "App build file",
+    "type": "file"
+   }
+  ]
+ },
+ {
+  "name": "run_app_build_http",
+  "category": "Build",
+  "description": "run_app_build_http : alias for run_app_build",
+  "parameters": [
+   {
+    "name": "Preview only",
+    "type": "switch",
+    "optional": true,
+    "flag": "-preview"
+   },
+   {
+    "name": "Description",
+    "type": "text",
+    "optional": true,
+    "flag": "-desc"
+   },
+   {
+    "name": "App build file",
+    "type": "file"
+   }
+  ]
+ },
+ {
+  "name": "app_build_all_depots",
+  "category": "Build",
+  "description": "app_build_all_depots [-desc <text>] -depotconfigpath <folder> -contentroot <folder> -buildoutput <folder> <appid>  : Build all depots for one app",
+  "parameters": [
+   {
+    "name": "Description",
+    "type": "text",
+    "optional": true,
+    "flag": "-desc"
+   },
+   {
+    "name": "Depot config folder",
+    "type": "folder",
+    "flag": "-depotconfigpath"
+   },
+   {
+    "name": "Content root",
+    "type": "folder",
+    "flag": "-contentroot"
+   },
+   {
+    "name": "Build output",
+    "type": "folder",
+    "flag": "-buildoutput"
+   },
+   {
+    "name": "App ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "build_installer",
+  "category": "Build",
+  "description": "<project file> <target folder> [beta key] [beta pwd]",
+  "parameters": [
+   {
+    "name": "Project file",
+    "type": "file"
+   },
+   {
+    "name": "Target folder",
+    "type": "folder"
+   },
+   {
+    "name": "Beta key",
+    "type": "text",
+    "optional": true
+   },
+   {
+    "name": "Beta password",
+    "type": "secret",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "drm_wrap",
+  "category": "Build",
+  "description": "drm_wrap <appid> <input filename> <output filename> <toolname> <flags>: upload executable to back end for DRM wrapping",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Input file",
+    "type": "file"
+   },
+   {
+    "name": "Output file",
+    "type": "save"
+   },
+   {
+    "name": "Tool name",
+    "type": "text",
+    "default": "drmtoolp"
+   },
+   {
+    "name": "Flags",
+    "type": "number",
+    "default": "0"
+   }
+  ]
+ },
+ {
+  "name": "ceg_wrap",
+  "category": "Build",
+  "description": "ceg_wrap <appid> <orig filename> <stripped filename> <strips filename> : upload executable to back end for CEG wrapping",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Original file",
+    "type": "file"
+   },
+   {
+    "name": "Stripped file",
+    "type": "file"
+   },
+   {
+    "name": "Strips file",
+    "type": "file"
+   }
+  ]
+ },
+ {
+  "name": "sign_install_script",
+  "category": "Build",
+  "description": "sign_install_script <appid> <input filename> <output filename> : upload install script to back end for signing",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Input file",
+    "type": "file"
+   },
+   {
+    "name": "Output file",
+    "type": "save"
+   }
+  ]
+ },
+ {
+  "name": "shader_upload",
+  "category": "Shaders",
+  "description": "shader_upload <appid> <contentroot> : upload a shader folder",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Content root",
+    "type": "folder"
+   }
+  ]
+ },
+ {
+  "name": "shader_process",
+  "category": "Shaders",
+  "description": "shader_process <appId> <bucketID> <optionalOverrideBasePath>",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Bucket ID",
+    "type": "number"
+   },
+   {
+    "name": "Override base path",
+    "type": "folder",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "swarm_get_bucket_manifest",
+  "category": "Shaders",
+  "description": "<appid> <bucket_hw_id> <bucket_sw_id> - query Swarm bucket depot manifest, if depot built",
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Bucket hardware ID",
+    "type": "text"
+   },
+   {
+    "name": "Bucket software ID",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "name": "swarm_get_stale_bucket",
+  "category": "Shaders",
+  "description": "<bucket_hw_id> <bucket_sw_id> - get a stale Swarm bucket to process",
+  "parameters": [
+   {
+    "name": "Bucket hardware ID",
+    "type": "text"
+   },
+   {
+    "name": "Bucket software ID",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "name": "swarm_shader_compile",
+  "category": "Shaders",
+  "description": "<work_dir> <threadCount>",
+  "parameters": [
+   {
+    "name": "Work folder",
+    "type": "folder"
+   },
+   {
+    "name": "Thread count",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "swarm_shader_download",
+  "category": "Shaders",
+  "description": "<work_dir>",
+  "parameters": [
+   {
+    "name": "Work folder",
+    "type": "folder"
+   }
+  ]
+ },
+ {
+  "name": "swarm_shader_prepopulate",
+  "category": "Shaders",
+  "description": "<work_dir>",
+  "parameters": [
+   {
+    "name": "Work folder",
+    "type": "folder"
+   }
+  ]
+ },
+ {
+  "name": "swarm_shader_upload",
+  "category": "Shaders",
+  "description": "<work_dir>",
+  "parameters": [
+   {
+    "name": "Work folder",
+    "type": "folder"
+   }
+  ]
+ },
+ {
+  "name": "swarm_tc_download",
+  "category": "Shaders",
+  "description": "swarm_tc_download <src_bucket_hw_id> <src_bucketsw_id> <work_dir>",
+  "parameters": [
+   {
+    "name": "Source hardware ID",
+    "type": "text"
+   },
+   {
+    "name": "Source software ID",
+    "type": "text"
+   },
+   {
+    "name": "Work folder",
+    "type": "folder"
+   }
+  ]
+ },
+ {
+  "name": "swarm_tc_upload",
+  "category": "Shaders",
+  "description": "<src_bucket_hw_id> <src_bucketsw_id> <dst_bucket_hw_id> <dst_bucket_sw_id> <work_dir> <appid> <bucketid>",
+  "parameters": [
+   {
+    "name": "Source hardware ID",
+    "type": "text"
+   },
+   {
+    "name": "Source software ID",
+    "type": "text"
+   },
+   {
+    "name": "Destination hardware ID",
+    "type": "text"
+   },
+   {
+    "name": "Destination software ID",
+    "type": "text"
+   },
+   {
+    "name": "Work folder",
+    "type": "folder"
+   },
+   {
+    "name": "App ID",
+    "type": "number"
+   },
+   {
+    "name": "Bucket ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "help",
+  "category": "Console",
+  "description": "Show help information",
+  "parameters": [
+   {
+    "name": "Topic",
+    "type": "choice",
+    "optional": true,
+    "choices": [
+     "login",
+     "scripts",
+     "commandline",
+     "convars",
+     "app_build",
+     "app_update"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "find",
+  "category": "Console",
+  "description": "find substrings in console commands",
+  "parameters": [
+   {
+    "name": "Search text",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "name": "runscript",
+  "category": "Console",
+  "description": "<scriptfile> - runs a console command script",
+  "parameters": [
+   {
+    "name": "Script file",
+    "type": "file"
+   }
+  ]
+ },
+ {
+  "name": "sleep",
+  "category": "Console",
+  "description": "sleep <seconds>",
+  "parameters": [
+   {
+    "name": "Seconds",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "set_var",
+  "category": "Console",
+  "description": "<name> <value>- Set the value of a Cvar",
+  "parameters": [
+   {
+    "name": "Variable",
+    "type": "text"
+   },
+   {
+    "name": "Value",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "name": "exit",
+  "category": "Console",
+  "description": "Stops Steam client console",
+  "confirm": true
+ },
+ {
+  "name": "quit",
+  "category": "Console",
+  "description": "Stops Steam client console",
+  "confirm": true
+ },
+ {
+  "name": "api_logging",
+  "category": "Diagnostics",
+  "description": "api_logging <enabled> <verbose> : enable/disable verbose API logging in steamcmd",
+  "parameters": [
+   {
+    "name": "Enabled",
+    "type": "choice",
+    "choices": [
+     "0",
+     "1"
+    ],
+    "default": "1"
+   },
+   {
+    "name": "Verbose",
+    "type": "choice",
+    "choices": [
+     "0",
+     "1"
+    ],
+    "default": "0"
+   }
+  ]
+ },
+ {
+  "name": "log_callbacks",
+  "category": "Diagnostics",
+  "description": "usage: \"log_callbacks <first callbackID> [last callbackID]",
+  "parameters": [
+   {
+    "name": "First callback ID",
+    "type": "number"
+   },
+   {
+    "name": "Last callback ID",
+    "type": "number",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "log_ipc",
+  "category": "Diagnostics",
+  "description": "usage: \"log_ipc [counts|verbose|#maxcount] <filter>\" Enables IPC logging. Specifying \"counts\" or \"verbose\" is optional, defaulting to counts.",
+  "parameters": [
+   {
+    "name": "Mode",
+    "type": "text",
+    "optional": true
+   },
+   {
+    "name": "Filter",
+    "type": "text",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "set_spew",
+  "category": "Diagnostics",
+  "description": "<group> <level> <loglevel> set spew levels for the given group",
+  "parameters": [
+   {
+    "name": "Group",
+    "type": "text"
+   },
+   {
+    "name": "Level",
+    "type": "number"
+   },
+   {
+    "name": "Log level",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "set_spew_level",
+  "category": "Diagnostics",
+  "description": "<SpewLevel LogLevel> Sets spew and log level for all groups",
+  "parameters": [
+   {
+    "name": "Spew level",
+    "type": "number"
+   },
+   {
+    "name": "Log level",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "stats_dump",
+  "category": "Diagnostics",
+  "description": "stats_dump [filter] : dumps matching debug stats",
+  "parameters": [
+   {
+    "name": "Filter",
+    "type": "text",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "stats_monitor",
+  "category": "Diagnostics",
+  "description": "stats_monitor <stat name> : monitor a debug stat value",
+  "parameters": [
+   {
+    "name": "Stat name",
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "name": "stats_reset",
+  "category": "Diagnostics",
+  "description": "stats_reset [filter] : set matching stats back to 0",
+  "parameters": [
+   {
+    "name": "Filter",
+    "type": "text",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "mem_stats",
+  "category": "Diagnostics",
+  "description": "Dump memory stats"
+ },
+ {
+  "name": "mem_validate",
+  "category": "Diagnostics",
+  "description": "<dump|leaks> <threshold> : validates memory",
+  "parameters": [
+   {
+    "name": "Mode",
+    "type": "choice",
+    "optional": true,
+    "choices": [
+     "dump",
+     "leaks"
+    ]
+   },
+   {
+    "name": "Threshold",
+    "type": "number",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "profile",
+  "category": "Diagnostics",
+  "description": "<seconds> profile for N seconds",
+  "parameters": [
+   {
+    "name": "Seconds",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "protobuf_parse_stats",
+  "category": "Diagnostics",
+  "description": "[reset] Dump the histogram of protobuf message body sizes parsed, and how many were parsed on a worker thread",
+  "parameters": [
+   {
+    "name": "Reset",
+    "type": "switch",
+    "optional": true,
+    "flag": "reset"
+   }
+  ]
+ },
+ {
+  "name": "dump_offline_playtime",
+  "category": "Diagnostics",
+  "description": "Dumps recorded playtime sessions"
+ },
+ {
+  "name": "dump_scheduled_functions",
+  "category": "Diagnostics",
+  "description": "usage: \"dump_scheduled_functions\" Displays internal Steam function callback timers"
+ },
+ {
+  "name": "render_ipc_connections",
+  "category": "Diagnostics",
+  "description": "usage: \"render_ipc_connections"
+ },
+ {
+  "name": "cloud_force_conflict",
+  "category": "Diagnostics",
+  "description": "<appid> - create a real conflict (test file) on the next cloud sync of an app",
+  "confirm": true,
+  "parameters": [
+   {
+    "name": "App ID",
+    "type": "number"
+   }
+  ]
+ },
+ {
+  "name": "async_disconnect",
+  "category": "Network",
+  "description": "async disconnect"
+ },
+ {
+  "name": "cm_force_change",
+  "category": "Network",
+  "description": "Change CM List"
+ },
+ {
+  "name": "dump_box_ips",
+  "category": "Network",
+  "description": "dump the list of detected local box IP addresses"
+ },
+ {
+  "name": "firewall_info",
+  "category": "Network",
+  "description": "Shows firewall settings"
+ },
+ {
+  "name": "http_cache_clearall",
+  "category": "Network",
+  "description": "Delete all data from internal HTTP client and CEF browser",
+  "confirm": true
+ },
+ {
+  "name": "http_test",
+  "category": "Network",
+  "description": "<optional_url> test HTTP connectivity via specified URL",
+  "parameters": [
+   {
+    "name": "URL",
+    "type": "text",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "net_fake_state",
+  "category": "Network",
+  "description": "{normal|NoLAN|CaptivePortal_Redirected|CaptivePortal_InPlace|NoInternet|NoSteam} Simulate network conditions",
+  "parameters": [
+   {
+    "name": "State",
+    "type": "choice",
+    "choices": [
+     "normal",
+     "NoLAN",
+     "CaptivePortal_Redirected",
+     "CaptivePortal_InPlace",
+     "NoInternet",
+     "NoSteam"
+    ],
+    "default": "normal"
+   }
+  ]
+ },
+ {
+  "name": "net_msgdump",
+  "category": "Network",
+  "description": "Dumps list of sent net messages"
+ },
+ {
+  "name": "net_msgspew",
+  "category": "Network",
+  "description": "Spews sent and recv net messages"
+ },
+ {
+  "name": "p2p_info",
+  "category": "Network",
+  "description": "usage: \"p2p_info\" Displays the current state of the P2P networking subsystem."
+ },
+ {
+  "name": "print_sdr_ping",
+  "category": "Network",
+  "description": "print current sdr ping location string"
+ },
+ {
+  "name": "serverbrowser_debug_toggle",
+  "category": "Network",
+  "description": "Enable debug spew for server browser"
+ },
+ {
+  "name": "serverbrowser_debug_verbose",
+  "category": "Network",
+  "description": "Enable debug spew for server browser"
+ },
+ {
+  "name": "controller_calibration_stage",
+  "category": "Devices",
+  "description": "controller_calibration_stage <stage> [controller index] - send a calibration stage message to the controller hardware",
+  "parameters": [
+   {
+    "name": "Stage",
+    "type": "number"
+   },
+   {
+    "name": "Controller index",
+    "type": "number",
+    "optional": true
+   }
+  ]
+ },
+ {
+  "name": "fully_charged_led_level",
+  "category": "Devices",
+  "description": "fully_charged_led_level  [controller index] [level [0-3] - send LED level message to the controller hardware",
+  "parameters": [
+   {
+    "name": "Controller index",
+    "type": "number",
+    "optional": true
+   },
+   {
+    "name": "Level",
+    "type": "choice",
+    "choices": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "remote_clients",
+  "category": "Devices",
+  "description": "dump remote client info"
+ },
+ {
+  "name": "remote_client_dongle",
+  "category": "Devices",
+  "description": "remote_client_dongle [[connect] clientid ssid password]|disconnect|status|disable|enable|leddebug|lednodebug|[verbose 0|1]|[debugpdthresh thres (default -75)]",
+  "parameters": [
+   {
+    "name": "Arguments",
+    "type": "raw"
+   }
+  ]
+ },
+ {
+  "name": "remote_client_softapcmd",
+  "category": "Devices",
+  "description": "remote_client_softapcmd <softapcmd args>",
+  "parameters": [
+   {
+    "name": "Arguments",
+    "type": "raw"
+   }
+  ]
+ },
+ {
+  "name": "voice_game_usage",
+  "category": "Devices",
+  "description": "displays information about the game's use of Steam voice"
+ },
+ {
+  "name": "test_concurrent_textfilter_change",
+  "category": "Tests",
+  "description": "Queue up multiple text filter changes to the UI"
+ },
+ {
+  "name": "test_dropcon",
+  "category": "Tests",
+  "description": "Tests dropping a connection",
+  "confirm": true
+ },
+ {
+  "name": "test_failnextconnect",
+  "category": "Tests",
+  "description": "Tests failing the next connection",
+  "confirm": true
+ },
+ {
+  "name": "test_opus_voice_encode",
+  "category": "Tests",
+  "description": "test an opus voice encode"
+ },
+ {
+  "name": "test_os_suspend",
+  "category": "Tests",
+  "description": "Simulate the OS telling us it is suspending",
+  "confirm": true
+ },
+ {
+  "name": "test_reconnect",
+  "category": "Tests",
+  "description": "Reconnect after using test_failnextconnect&test_dropcon"
+ },
+ {
+  "name": "test_resume",
+  "category": "Tests",
+  "description": "Resumes from a system suspend"
+ },
+ {
+  "name": "test_voice_encode",
+  "category": "Tests",
+  "description": "test a voice encode"
+ }
+]
