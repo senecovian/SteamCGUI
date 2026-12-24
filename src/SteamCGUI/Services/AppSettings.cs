@@ -2,7 +2,9 @@ namespace SteamCGUI.Services;
 
 public sealed class AppSettings
 {
-    public string Theme { get; set; } = "Dark";
+    public string Theme { get; set; } = "System";
+    public string StartPage { get; set; } = "account";
+    public List<string> HiddenPages { get; set; } = [];
     public string SteamCmdPath { get; set; } = "";
     public string DownloadFolder { get; set; } = "";
     public string AccountName { get; set; } = "";

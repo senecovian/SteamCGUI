@@ -1,3 +1,4 @@
+using SteamCGUI.Models;
 using SteamCGUI.Services;
 
 namespace SteamCGUI.Forms;
@@ -6,12 +7,18 @@ public partial class SettingsDialog : Form
 {
     private readonly AppServices _services;
 
-    public SettingsDialog(AppServices services)
+    public SettingsDialog(AppServices services, IReadOnlyList<PageOption> pages)
     {
         InitializeComponent();
         _services = services;
         var settings = services.Settings;
         themeBox.SelectedItem = settings.Theme;
+        foreach (var page in pages)
+        {
+            pagesList.Items.Add(page, !settings.HiddenPages.Contains(page.Key));
+        }
+
+        FillStartPages([.. pagesList.CheckedItems.Cast<PageOption>()], settings.StartPage);
         steamBox.PlaceholderText = settings.EffectiveSteamCmdPath;
         steamBox.Text = settings.SteamCmdPath;
         downloadBox.Text = settings.DownloadFolder;
@@ -21,8 +28,33 @@ public partial class SettingsDialog : Form
         titlesBox.Checked = settings.UseTitlesForFolders;
     }
 
+    private void FillStartPages(IReadOnlyList<PageOption> pages, string? selected)
+    {
+        startPageBox.Items.Clear();
+        startPageBox.Items.AddRange([.. pages]);
+        startPageBox.SelectedItem = pages.FirstOrDefault(page => page.Key == selected) ?? pages.FirstOrDefault();
+    }
+
+    private void PagesList_ItemCheck(object? sender, ItemCheckEventArgs e)
+    {
+        if (!IsHandleCreated)
+        {
+            return;
+        }
+
+        var shown = pagesList.Items.Cast<PageOption>()
+            .Where((_, index) => index == e.Index ? e.NewValue == CheckState.Checked : pagesList.GetItemChecked(index));
+        FillStartPages([.. shown], (startPageBox.SelectedItem as PageOption)?.Key);
+    }
+
     private bool TrySave()
     {
+        if (startPageBox.SelectedItem is not PageOption startPage)
+        {
+            Dialogs.ShowError(this, "Keep at least one page in the menu.");
+            return false;
+        }
+
         var settings = _services.Settings;
         var program = steamBox.Text.Trim();
         if (program.Length > 0 && !File.Exists(program))
@@ -31,7 +63,9 @@ public partial class SettingsDialog : Form
             return false;
         }
 
-        settings.Theme = themeBox.SelectedItem as string ?? "Dark";
+        settings.Theme = themeBox.SelectedItem as string ?? "System";
+        settings.StartPage = startPage.Key;
+        settings.HiddenPages = [.. pagesList.Items.Cast<PageOption>().Except(pagesList.CheckedItems.Cast<PageOption>()).Select(page => page.Key)];
         settings.SteamCmdPath = program;
         settings.DownloadFolder = downloadBox.Text.Trim();
         settings.DownloadAttempts = (int)attemptsBox.Value;

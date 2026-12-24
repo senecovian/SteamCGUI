@@ -121,6 +121,7 @@ namespace SteamCGUI.Forms
             navigationStrip.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow;
             navigationStrip.Padding = new System.Windows.Forms.Padding(4, 6, 4, 6);
             accountNavigation.Name = "accountNavigation";
+            accountNavigation.Tag = "account";
             accountNavigation.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             accountNavigation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             accountNavigation.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
@@ -128,6 +129,7 @@ namespace SteamCGUI.Forms
             accountNavigation.Text = "Account";
             accountNavigation.Click += Navigation_Click;
             appsNavigation.Name = "appsNavigation";
+            appsNavigation.Tag = "apps";
             appsNavigation.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             appsNavigation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             appsNavigation.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
@@ -135,6 +137,7 @@ namespace SteamCGUI.Forms
             appsNavigation.Text = "Apps and servers";
             appsNavigation.Click += Navigation_Click;
             appInfoNavigation.Name = "appInfoNavigation";
+            appInfoNavigation.Tag = "appInfo";
             appInfoNavigation.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             appInfoNavigation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             appInfoNavigation.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
@@ -143,6 +146,7 @@ namespace SteamCGUI.Forms
             appInfoNavigation.Click += Navigation_Click;
             navigationSeparator1.Name = "navigationSeparator1";
             workshopNavigation.Name = "workshopNavigation";
+            workshopNavigation.Tag = "workshop";
             workshopNavigation.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             workshopNavigation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             workshopNavigation.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
@@ -150,6 +154,7 @@ namespace SteamCGUI.Forms
             workshopNavigation.Text = "Workshop browser";
             workshopNavigation.Click += Navigation_Click;
             downloadsNavigation.Name = "downloadsNavigation";
+            downloadsNavigation.Tag = "downloads";
             downloadsNavigation.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             downloadsNavigation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             downloadsNavigation.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
@@ -157,6 +162,7 @@ namespace SteamCGUI.Forms
             downloadsNavigation.Text = "Workshop downloads";
             downloadsNavigation.Click += Navigation_Click;
             publishNavigation.Name = "publishNavigation";
+            publishNavigation.Tag = "publish";
             publishNavigation.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             publishNavigation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             publishNavigation.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
@@ -165,6 +171,7 @@ namespace SteamCGUI.Forms
             publishNavigation.Click += Navigation_Click;
             navigationSeparator2.Name = "navigationSeparator2";
             buildNavigation.Name = "buildNavigation";
+            buildNavigation.Tag = "build";
             buildNavigation.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             buildNavigation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             buildNavigation.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
@@ -172,6 +179,7 @@ namespace SteamCGUI.Forms
             buildNavigation.Text = "App builds";
             buildNavigation.Click += Navigation_Click;
             commandsNavigation.Name = "commandsNavigation";
+            commandsNavigation.Tag = "commands";
             commandsNavigation.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             commandsNavigation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             commandsNavigation.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
@@ -179,6 +187,7 @@ namespace SteamCGUI.Forms
             commandsNavigation.Text = "All commands";
             commandsNavigation.Click += Navigation_Click;
             variablesNavigation.Name = "variablesNavigation";
+            variablesNavigation.Tag = "variables";
             variablesNavigation.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             variablesNavigation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             variablesNavigation.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
@@ -186,6 +195,7 @@ namespace SteamCGUI.Forms
             variablesNavigation.Text = "Variables";
             variablesNavigation.Click += Navigation_Click;
             scriptsNavigation.Name = "scriptsNavigation";
+            scriptsNavigation.Tag = "scripts";
             scriptsNavigation.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             scriptsNavigation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             scriptsNavigation.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);

@@ -1,3 +1,4 @@
+using SteamCGUI.Models;
 using SteamCGUI.Pages;
 using SteamCGUI.Services;
 using SteamCGUI.Session;
@@ -8,6 +9,7 @@ public partial class MainForm : Form
 {
     private readonly AppServices _services;
     private readonly Dictionary<ToolStripButton, PageControl> _pages;
+    private ToolStripButton _current;
     private PromptDialog? _prompt;
     private bool _closing;
 
@@ -45,12 +47,14 @@ public partial class MainForm : Form
         _services.Session.StateChanged += UpdateSession;
         _services.Session.ProgressChanged += UpdateProgress;
         _services.Session.InputRequested += RequestInput;
-        accountNavigation.Checked = true;
+        _current = FindStartPage();
+        ShowPage(_current);
         UpdateSession();
     }
 
     private async void MainForm_Shown(object? sender, EventArgs e) => await Dialogs.GuardAsync(this, async () =>
     {
+        _pages[_current].OnActivated();
         if (!File.Exists(_services.Settings.EffectiveSteamCmdPath) && !SetUpSteamCmd())
         {
             return;
@@ -97,14 +101,55 @@ public partial class MainForm : Form
 
     private void Navigate(ToolStripButton target)
     {
+        ShowPage(target);
+        _pages[target].OnActivated();
+    }
+
+    private void ShowPage(ToolStripButton target)
+    {
+        _current = target;
         foreach (var (button, page) in _pages)
         {
             button.Checked = button == target;
             page.Visible = button == target;
         }
 
-        _pages[target].OnActivated();
+        UpdateNavigation();
     }
+
+    private void UpdateNavigation()
+    {
+        ToolStripSeparator? separator = null;
+        var hasButton = false;
+        foreach (ToolStripItem item in navigationStrip.Items)
+        {
+            if (item is ToolStripSeparator next)
+            {
+                next.Available = false;
+                separator = hasButton ? next : null;
+                continue;
+            }
+
+            item.Available = item == _current || IsShown(item);
+            if (!item.Available)
+            {
+                continue;
+            }
+
+            separator?.Available = true;
+            separator = null;
+            hasButton = true;
+        }
+    }
+
+    private static string PageKey(ToolStripItem item) => (string)item.Tag!;
+
+    private bool IsShown(ToolStripItem item) => !_services.Settings.HiddenPages.Contains(PageKey(item));
+
+    private ToolStripButton FindStartPage() =>
+        _pages.Keys.FirstOrDefault(button => PageKey(button) == _services.Settings.StartPage && IsShown(button))
+        ?? _pages.Keys.FirstOrDefault(IsShown)
+        ?? accountNavigation;
 
     private void UpdateSession()
     {
@@ -187,8 +232,17 @@ public partial class MainForm : Form
     private void OpenSettings()
     {
         var theme = _services.Settings.Theme;
-        using var dialog = new SettingsDialog(_services);
+        using var dialog = new SettingsDialog(_services, [.. _pages.Keys.Select(button => new PageOption(PageKey(button), button.Text!))]);
         dialog.ShowDialog(this);
+        if (IsShown(_current))
+        {
+            UpdateNavigation();
+        }
+        else
+        {
+            Navigate(FindStartPage());
+        }
+
         if (_services.Settings.Theme != theme)
         {
             Dialogs.ShowInformation(this, "The new theme is used the next time SteamCGUI starts.");

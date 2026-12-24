@@ -13,8 +13,8 @@ internal static class Program
         Application.SetColorMode(settings.Theme switch
         {
             "Light" => SystemColorMode.Classic,
-            "System" => SystemColorMode.System,
-            _ => SystemColorMode.Dark
+            "Dark" => SystemColorMode.Dark,
+            _ => SystemColorMode.System
         });
         using var instance = new Mutex(true, @"Local\SteamCGUI", out var first);
         if (!first)

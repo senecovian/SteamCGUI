@@ -19,6 +19,8 @@ A Windows interface for [SteamCMD](https://developer.valvesoftware.com/wiki/Stea
 
 The command and variable lists come from SteamCMD's own `find` output. **Refresh** reads them again, so commands added by later SteamCMD versions also appear.
 
+The start page, the pages shown in the menu and the theme can be changed in **Settings**. The theme follows Windows by default.
+
 ## Requirements
 
 - 64-bit Windows 10 version 1809 or later
