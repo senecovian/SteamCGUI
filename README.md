@@ -1,6 +1,7 @@
 # SteamCGUI
 
 A Windows interface for [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD) with a Workshop browser and downloader.
+<img width="1282" height="832" alt="image" src="https://github.com/user-attachments/assets/abf97c2a-364a-4782-b683-fc04f2d0ffce" />
 
 ## What it covers
 
