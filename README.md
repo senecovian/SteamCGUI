@@ -1,6 +1,6 @@
 # SteamCGUI
 
-A Windows interface for [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD) with a Workshop browser and downloader.
+A WPF Fluent interface for [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD) with a Workshop browser and downloader.
 
 ## What it covers
 
@@ -19,7 +19,7 @@ A Windows interface for [SteamCMD](https://developer.valvesoftware.com/wiki/Stea
 
 The command and variable lists come from SteamCMD's own `find` output. **Refresh** reads them again, so commands added by later SteamCMD versions also appear.
 
-The start page, the pages shown in the menu and the theme can be changed in **Settings**. The theme follows Windows by default.
+The start page, the pages shown in the menu and the theme can be changed in **Settings**. The theme follows Windows by default and changes as soon as it is saved.
 
 ## Requirements
 

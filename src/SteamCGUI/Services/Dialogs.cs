@@ -1,11 +1,13 @@
 using System.Diagnostics;
+using System.Windows;
 using SteamCGUI.Models;
+using SteamCGUI.Windows;
 
 namespace SteamCGUI.Services;
 
 public static class Dialogs
 {
-    public static async Task GuardAsync(Control owner, Func<Task> action)
+    public static async Task GuardAsync(DependencyObject owner, Func<Task> action)
     {
         try
         {
@@ -16,30 +18,34 @@ public static class Dialogs
         }
         catch (Exception exception)
         {
-            if (!owner.IsDisposed)
+            if (FindWindow(owner) is { } window)
             {
-                ShowError(owner, exception.Message);
+                ShowError(window, exception.Message);
             }
         }
     }
 
-    public static void ShowError(Control owner, string message) => Show(owner, message, TaskDialogIcon.Error);
+    public static void ShowError(DependencyObject? owner, string message) =>
+        ShowDialog(new MessageWindow(MessageKind.Error, message, "OK", null), owner);
 
-    public static void ShowInformation(Control owner, string message) => Show(owner, message, TaskDialogIcon.Information);
+    public static void ShowInformation(DependencyObject? owner, string message) =>
+        ShowDialog(new MessageWindow(MessageKind.Information, message, "OK", null), owner);
 
-    public static bool Confirm(Control owner, string question, string action)
+    public static bool Confirm(DependencyObject owner, string question, string action) =>
+        ShowDialog(new MessageWindow(MessageKind.Question, question, action, "Cancel"), owner);
+
+    public static bool ShowDialog(Window dialog, DependencyObject? owner)
     {
-        var accept = new TaskDialogButton(action);
-        var page = new TaskDialogPage
+        if (owner is not null && FindWindow(owner) is { } window)
         {
-            Caption = Application.ProductName,
-            Heading = question,
-            Icon = TaskDialogIcon.Warning,
-            AllowCancel = true,
-            Buttons = { accept, TaskDialogButton.Cancel },
-            DefaultButton = TaskDialogButton.Cancel
-        };
-        return TaskDialog.ShowDialog(owner.FindForm()!, page) == accept;
+            dialog.Owner = window;
+        }
+        else
+        {
+            dialog.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        }
+
+        return dialog.ShowDialog() == true;
     }
 
     public static void Open(string target) => Process.Start(new ProcessStartInfo(target) { UseShellExecute = true })?.Dispose();
@@ -56,16 +62,5 @@ public static class Dialogs
             || command.Contains("password", StringComparison.OrdinalIgnoreCase));
     }
 
-    private static void Show(Control owner, string message, TaskDialogIcon icon)
-    {
-        var page = new TaskDialogPage { Caption = Application.ProductName, Text = message, Icon = icon, AllowCancel = true };
-        if (owner.FindForm() is { } form)
-        {
-            TaskDialog.ShowDialog(form, page);
-        }
-        else
-        {
-            TaskDialog.ShowDialog(page);
-        }
-    }
+    private static Window? FindWindow(DependencyObject owner) => Window.GetWindow(owner) is { IsVisible: true } window ? window : null;
 }

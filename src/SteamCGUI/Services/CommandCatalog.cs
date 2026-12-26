@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
 using SteamCGUI.Models;
 using SteamCGUI.Session;
@@ -13,7 +14,7 @@ public sealed partial class CommandCatalog
     {
         _commands = JsonFile.ReadResource<List<CommandDefinition>>("commands.json")
             .ToDictionary(command => command.Name, StringComparer.OrdinalIgnoreCase);
-        Variables = new SortableBindingList<SteamVariable>(JsonFile.ReadResource<List<SteamVariable>>("variables.json"));
+        Variables = new ObservableCollection<SteamVariable>(JsonFile.ReadResource<List<SteamVariable>>("variables.json"));
         foreach (var variable in Variables)
         {
             variable.DefaultValue = variable.Value;
@@ -24,7 +25,7 @@ public sealed partial class CommandCatalog
 
     public IEnumerable<CommandDefinition> Commands => _commands.Values;
 
-    public SortableBindingList<SteamVariable> Variables { get; }
+    public ObservableCollection<SteamVariable> Variables { get; }
 
     public CommandDefinition this[string name] => _commands[name];
 

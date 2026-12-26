@@ -1,0 +1,19 @@
+<Window x:Class="SteamCGUI.Windows.MessageWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:SteamCGUI.Controls" xmlns:pages="clr-namespace:SteamCGUI.Pages"
+        Style="{StaticResource DialogWindow}" Title="SteamCGUI" SizeToContent="WidthAndHeight" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" MinWidth="340" MaxWidth="560">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock x:Name="symbol" Style="{StaticResource GlyphText}" FontSize="24" Margin="0,0,16,0" VerticalAlignment="Top" />
+        <TextBlock x:Name="messageText" Grid.Column="1" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center" />
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,20,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="acceptButton" MinWidth="96" Style="{DynamicResource AccentButtonStyle}" Click="AcceptButton_Click" />
+            <Button x:Name="cancelButton" MinWidth="96" Margin="8,0,0,0" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</Window>

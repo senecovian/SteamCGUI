@@ -11,7 +11,7 @@ public enum QueueStatus
     Failed
 }
 
-public sealed class QueueItem
+public sealed class QueueItem : ObservableModel
 {
     public string Id { get; set; } = "";
     public uint AppId { get; set; }
@@ -29,7 +29,7 @@ public sealed class QueueItem
     public string StatusText => Error.Length > 0 ? $"{Status}: {Error}" : Status.ToString();
 }
 
-public sealed class LibraryItem
+public sealed class LibraryItem : ObservableModel
 {
     public string Id { get; set; } = "";
     public uint AppId { get; set; }

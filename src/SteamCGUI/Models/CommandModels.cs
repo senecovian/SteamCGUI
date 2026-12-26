@@ -160,7 +160,7 @@ public static class CommandText
         command.Any(char.IsWhiteSpace) ? $"\"+{command.Replace("\"", "\\\"")}\"" : $"+{command}"));
 }
 
-public sealed class SteamVariable
+public sealed class SteamVariable : ObservableModel
 {
     public string Name { get; set; } = "";
     public string Value { get; set; } = "";

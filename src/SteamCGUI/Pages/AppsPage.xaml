@@ -1,0 +1,161 @@
+<pages:PageView x:Class="SteamCGUI.Pages.AppsPage"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:ui="clr-namespace:SteamCGUI.Controls"
+                xmlns:pages="clr-namespace:SteamCGUI.Pages">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions><DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <Button x:Name="updateButton" DockPanel.Dock="Left" Style="{DynamicResource AccentButtonStyle}" VerticalAlignment="Center" Content="Install or update" Click="UpdateButton_Click" />
+        <Menu Style="{StaticResource CommandBar}" Margin="8,0,0,0">
+            <MenuItem Header="Uninstall" Icon="{ui:Glyph E74D}" Tag="app_uninstall" Click="AppButton_Click" />
+            <MenuItem Header="Launch" Icon="{ui:Glyph E768}" Tag="app_launch" Click="AppButton_Click" />
+            <MenuItem Header="Stop" Icon="{ui:Glyph E71A}" Tag="app_stop" Click="AppButton_Click" />
+            <MenuItem Header="Status" Icon="{ui:Glyph E946}" Tag="app_status" Click="AppButton_Click" />
+            <MenuItem Header="Free license" Icon="{ui:Glyph E8EC}" Tag="app_license_request" Click="AppButton_Click" />
+            <MenuItem Header="App tools" Icon="{ui:Glyph E90F}">
+                <MenuItem Header="Run and wait..." Tag="app_run" Click="AppItem_Click" />
+                <MenuItem Header="List installed files" Tag="app_installed_files" Click="AppButton_Click" />
+                <MenuItem Header="DLC status..." Tag="app_dlc_status" Click="AppItem_Click" />
+                <MenuItem Header="Set configuration value..." Tag="app_set_config" Click="AppItem_Click" />
+                <MenuItem Header="Join a password-protected beta..." Tag="set_app_beta_password" Click="AppItem_Click" />
+                <MenuItem Header="Run install script..." Tag="app_install_script" Click="AppItem_Click" />
+                <MenuItem Header="Back up..." Tag="app_backup" Click="AppItem_Click" />
+                <MenuItem Header="Delay update..." Tag="app_delay_update" Click="AppItem_Click" />
+                <MenuItem Header="Debug install..." Tag="app_debug_install" Click="AppItem_Click" />
+                <Separator />
+                <MenuItem Header="Timed trial status" Tag="timed_trial_status" Click="AppButton_Click" />
+                <MenuItem Header="Add trial playtime..." Tag="timed_trial_add_playtime" Click="AppItem_Click" />
+                <MenuItem Header="Reset trial playtime" Tag="timed_trial_reset_playtime" Click="AppButton_Click" />
+            </MenuItem>
+            <MenuItem Header="Downloads" Icon="{ui:Glyph E896}">
+                <MenuItem Header="Update status" Tag="app_update_status" Click="PlainItem_Click" />
+                <MenuItem Header="Cancel update" Tag="app_update_cancel" Click="PlainItem_Click" />
+                <MenuItem Header="Download sources" Tag="download_sources" Click="PlainItem_Click" />
+                <MenuItem Header="Show download limit" Tag="get_download_throttle" Click="PlainItem_Click" />
+                <MenuItem Header="Set download limit..." Tag="set_download_throttle" Click="AppItem_Click" />
+                <MenuItem Header="Running apps" Tag="apps_running" Click="PlainItem_Click" />
+            </MenuItem>
+            <MenuItem Header="Refresh" Icon="{ui:Glyph E72C}" Click="RefreshButton_Click" />
+        </Menu>
+    </DockPanel><Border Style="{StaticResource Card}" Grid.Row="1">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions><Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="12" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="12" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions><StackPanel Grid.Row="0" Grid.Column="0">
+    <TextBlock Style="{StaticResource FieldLabel}" Text="App ID" />
+    <DockPanel>
+        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="Search..." Click="SearchButton_Click" />
+        <TextBox x:Name="appBox" AutomationProperties.Name="App ID" />
+    </DockPanel>
+</StackPanel><StackPanel Grid.Row="0" Grid.Column="2" Grid.ColumnSpan="3">
+<TextBlock Style="{StaticResource FieldLabel}" Text="Install folder" />
+<DockPanel>
+    <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="Browse..." Click="BrowseButton_Click" />
+    <TextBox x:Name="folderBox" AutomationProperties.Name="Install folder" ui:Hint.Text="SteamCMD library" />
+</DockPanel>
+</StackPanel><StackPanel Grid.Row="2" Grid.Column="0">
+<TextBlock Style="{StaticResource FieldLabel}" Text="Beta branch" />
+<TextBox x:Name="betaBox" AutomationProperties.Name="Beta branch" ui:Hint.Text="public" />
+</StackPanel><StackPanel Grid.Row="2" Grid.Column="2">
+<TextBlock Style="{StaticResource FieldLabel}" Text="Beta password" />
+<PasswordBox x:Name="betaPasswordBox" AutomationProperties.Name="Beta password" />
+</StackPanel><StackPanel Grid.Row="2" Grid.Column="4">
+<TextBlock Style="{StaticResource FieldLabel}" Text="Language" />
+<ComboBox x:Name="languageBox" AutomationProperties.Name="Language" HorizontalAlignment="Stretch" IsEditable="True">
+<ComboBoxItem Content="english" />
+<ComboBoxItem Content="arabic" />
+<ComboBoxItem Content="brazilian" />
+<ComboBoxItem Content="bulgarian" />
+<ComboBoxItem Content="czech" />
+<ComboBoxItem Content="danish" />
+<ComboBoxItem Content="dutch" />
+<ComboBoxItem Content="finnish" />
+<ComboBoxItem Content="french" />
+<ComboBoxItem Content="german" />
+<ComboBoxItem Content="greek" />
+<ComboBoxItem Content="hungarian" />
+<ComboBoxItem Content="indonesian" />
+<ComboBoxItem Content="italian" />
+<ComboBoxItem Content="japanese" />
+<ComboBoxItem Content="koreana" />
+<ComboBoxItem Content="latam" />
+<ComboBoxItem Content="norwegian" />
+<ComboBoxItem Content="polish" />
+<ComboBoxItem Content="portuguese" />
+<ComboBoxItem Content="romanian" />
+<ComboBoxItem Content="russian" />
+<ComboBoxItem Content="schinese" />
+<ComboBoxItem Content="spanish" />
+<ComboBoxItem Content="swedish" />
+<ComboBoxItem Content="tchinese" />
+<ComboBoxItem Content="thai" />
+<ComboBoxItem Content="turkish" />
+<ComboBoxItem Content="ukrainian" />
+<ComboBoxItem Content="vietnamese" />
+</ComboBox>
+</StackPanel><StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3">
+<TextBlock Style="{StaticResource FieldLabel}" Text="Platform" />
+<Grid>
+<Grid.ColumnDefinitions>
+<ColumnDefinition Width="*" />
+<ColumnDefinition Width="8" />
+<ColumnDefinition Width="*" />
+<ColumnDefinition Width="8" />
+<ColumnDefinition Width="*" />
+</Grid.ColumnDefinitions><ComboBox x:Name="platformBox" HorizontalAlignment="Stretch" SelectedIndex="0" AutomationProperties.Name="Operating system">
+<ComboBoxItem Content="Automatic" />
+<ComboBoxItem Content="windows" />
+<ComboBoxItem Content="macos" />
+<ComboBoxItem Content="linux" />
+<ComboBoxItem Content="android" />
+</ComboBox><ComboBox x:Name="bitnessBox" HorizontalAlignment="Stretch" Grid.Column="2" SelectedIndex="0" AutomationProperties.Name="Bits">
+<ComboBoxItem Content="Automatic" />
+<ComboBoxItem Content="32" />
+<ComboBoxItem Content="64" />
+</ComboBox><ComboBox x:Name="processorBox" HorizontalAlignment="Stretch" Grid.Column="4" SelectedIndex="0" AutomationProperties.Name="Processor">
+<ComboBoxItem Content="Automatic" />
+<ComboBoxItem Content="x86" />
+<ComboBoxItem Content="arm64" />
+</ComboBox>
+</Grid>
+</StackPanel><CheckBox x:Name="validateBox" Grid.Row="4" Grid.Column="4" VerticalAlignment="Bottom" Content="Verify all files" />
+</Grid>
+</Border><Grid Grid.Row="2" Margin="0,12,0,0">
+<Grid.ColumnDefinitions>
+<ColumnDefinition Width="3*" />
+<ColumnDefinition Width="12" />
+<ColumnDefinition Width="2*" />
+</Grid.ColumnDefinitions><Border Style="{StaticResource ListCard}">
+<DataGrid x:Name="appsGrid" Style="{StaticResource ItemsGrid}" SelectionChanged="AppsGrid_SelectionChanged" MouseDoubleClick="AppsGrid_MouseDoubleClick">
+<DataGrid.Columns>
+<DataGridTextColumn Header="App ID" Binding="{Binding AppId}" Width="90" ElementStyle="{StaticResource CellText}" />
+<DataGridTextColumn Header="Installed app" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource CellText}" />
+<DataGridTextColumn Header="Folder" Binding="{Binding Folder}" Width="*" ElementStyle="{StaticResource CellText}" />
+</DataGrid.Columns>
+</DataGrid>
+</Border><Border Style="{StaticResource ListCard}" Grid.Column="2">
+<DataGrid x:Name="librariesGrid" Style="{StaticResource ItemsGrid}">
+<DataGrid.Columns>
+<DataGridTextColumn Header="Library folder" Binding="{Binding Path}" Width="*" ElementStyle="{StaticResource CellText}" />
+<DataGridTextColumn Header="Free and total space" Binding="{Binding DiskSpace}" Width="150" ElementStyle="{StaticResource CellText}" />
+<DataGridTextColumn Header="Apps" Binding="{Binding Apps}" Width="70" ElementStyle="{StaticResource CellText}" />
+</DataGrid.Columns>
+</DataGrid>
+</Border>
+</Grid>
+</Grid>
+</pages:PageView>

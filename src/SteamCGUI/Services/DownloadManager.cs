@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
 using Microsoft.VisualBasic.FileIO;
 using SteamCGUI.Models;
@@ -10,9 +11,9 @@ public sealed partial class DownloadManager(SteamSession session, SteamWeb web, 
     private CancellationTokenSource? _cancellation;
     private bool _stopAfterCurrent;
 
-    public SortableBindingList<QueueItem> Queue { get; } = new(JsonFile.Read<List<QueueItem>>(AppPaths.Queue).Select(Reset));
+    public ObservableCollection<QueueItem> Queue { get; } = new(JsonFile.Read<List<QueueItem>>(AppPaths.Queue).Select(Reset));
 
-    public SortableBindingList<LibraryItem> Library { get; } = new(JsonFile.Read<List<LibraryItem>>(AppPaths.Library));
+    public ObservableCollection<LibraryItem> Library { get; } = new(JsonFile.Read<List<LibraryItem>>(AppPaths.Library));
 
     public bool IsRunning => _cancellation is not null;
 
@@ -89,9 +90,9 @@ public sealed partial class DownloadManager(SteamSession session, SteamWeb web, 
         foreach (var item in Queue.Where(item => item.Status == QueueStatus.Failed))
         {
             Reset(item);
+            item.NotifyChanged();
         }
 
-        Queue.ResetBindings();
         SaveQueue();
     }
 
@@ -114,8 +115,27 @@ public sealed partial class DownloadManager(SteamSession session, SteamWeb web, 
             return;
         }
 
-        Queue.RemoveAt(index);
-        Queue.Insert(target, item);
+        Queue.Move(index, target);
+        SaveQueue();
+    }
+
+    public void Sort(string property, bool descending)
+    {
+        Func<QueueItem, IComparable> key = property switch
+        {
+            nameof(QueueItem.Game) => item => item.Game,
+            nameof(QueueItem.AppId) => item => item.AppId,
+            nameof(QueueItem.Id) => item => ulong.TryParse(item.Id, out var id) ? id : 0UL,
+            nameof(QueueItem.Size) => item => item.Size,
+            nameof(QueueItem.StatusText) => item => item.StatusText,
+            _ => item => item.Title
+        };
+        QueueItem[] sorted = descending ? [.. Queue.OrderByDescending(key)] : [.. Queue.OrderBy(key)];
+        for (var index = 0; index < sorted.Length; index++)
+        {
+            Queue.Move(Queue.IndexOf(sorted[index]), index);
+        }
+
         SaveQueue();
     }
 
@@ -127,9 +147,9 @@ public sealed partial class DownloadManager(SteamSession session, SteamWeb web, 
             item.AppId = appId;
             item.Game = name;
             Reset(item);
+            item.NotifyChanged();
         }
 
-        Queue.ResetBindings();
         SaveQueue();
     }
 
@@ -141,10 +161,10 @@ public sealed partial class DownloadManager(SteamSession session, SteamWeb web, 
             if (details.TryGetValue(item.Id, out var detail) && detail.Error is null)
             {
                 item.UpdateAvailable = detail.Updated > item.Updated;
+                item.NotifyChanged();
             }
         }
 
-        Library.ResetBindings();
         SaveLibrary();
         return Library.Count(item => item.UpdateAvailable);
     }
@@ -205,7 +225,7 @@ public sealed partial class DownloadManager(SteamSession session, SteamWeb web, 
             }
             else
             {
-                Library.ResetBindings();
+                entry.NotifyChanged();
             }
 
             SaveLibrary();
@@ -257,11 +277,7 @@ public sealed partial class DownloadManager(SteamSession session, SteamWeb web, 
     {
         item.Status = status;
         item.Error = error;
-        var index = Queue.IndexOf(item);
-        if (index >= 0)
-        {
-            Queue.ResetItem(index);
-        }
+        item.NotifyChanged();
     }
 
     private static QueueItem Reset(QueueItem item)

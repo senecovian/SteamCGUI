@@ -21,6 +21,10 @@ public sealed class AppServices : IDisposable
 
     public event Action<string>? ScriptLineAdded;
 
+    public event Action? SettingsSaved;
+
+    public event Action? ConsoleRequested;
+
     public AppSettings Settings { get; }
 
     public SteamSession Session { get; }
@@ -43,7 +47,10 @@ public sealed class AppServices : IDisposable
     {
         Settings.Save();
         ApplySettings();
+        SettingsSaved?.Invoke();
     }
+
+    public void ShowConsole() => ConsoleRequested?.Invoke();
 
     public void AddScriptLine(string command) => ScriptLineAdded?.Invoke(command);
 

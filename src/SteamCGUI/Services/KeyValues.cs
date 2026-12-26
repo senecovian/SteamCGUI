@@ -10,6 +10,8 @@ public sealed class KeyValues(string name, string? value = null)
 
     public List<KeyValues> Children { get; } = [];
 
+    public string Display => Value is null ? Name : $"{Name}: {Value}";
+
     public KeyValues? this[string child] => Children.Find(item => item.Name.Equals(child, StringComparison.OrdinalIgnoreCase));
 
     public string Get(string child) => this[child]?.Value ?? "";
