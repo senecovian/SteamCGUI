@@ -43,6 +43,8 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                <CheckBox x:Name="consoleBox" Margin="0,12,0,0" Content="Show the console when the program starts" />
+                <CheckBox x:Name="workshopConsoleBox" Content="Hide the console automatically on Workshop pages" />
             </StackPanel>
         </Border><Border Style="{StaticResource Card}" Margin="0,12,0,0">
         <StackPanel>

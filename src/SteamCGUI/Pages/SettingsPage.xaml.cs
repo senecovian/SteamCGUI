@@ -53,6 +53,8 @@ public partial class SettingsPage : PageView
         steamBox.Text = settings.SteamCmdPath;
         downloadBox.Text = settings.DownloadFolder;
         attemptsBox.SelectedItem = Math.Clamp(settings.DownloadAttempts, 1, 10);
+        consoleBox.IsChecked = settings.ShowConsoleAtStart;
+        workshopConsoleBox.IsChecked = settings.HideConsoleOnWorkshopPages;
         startBox.IsChecked = settings.StartSessionAutomatically;
         validateBox.IsChecked = settings.ValidateWorkshopDownloads;
         titlesBox.IsChecked = settings.UseTitlesForFolders;
@@ -118,6 +120,8 @@ public partial class SettingsPage : PageView
         settings.SteamCmdPath = program;
         settings.DownloadFolder = downloadBox.Text.Trim();
         settings.DownloadAttempts = attemptsBox.SelectedItem as int? ?? 3;
+        settings.ShowConsoleAtStart = consoleBox.IsChecked == true;
+        settings.HideConsoleOnWorkshopPages = workshopConsoleBox.IsChecked == true;
         settings.StartSessionAutomatically = startBox.IsChecked == true;
         settings.ValidateWorkshopDownloads = validateBox.IsChecked == true;
         settings.UseTitlesForFolders = titlesBox.IsChecked == true;

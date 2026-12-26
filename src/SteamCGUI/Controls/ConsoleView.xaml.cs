@@ -26,6 +26,8 @@ public partial class ConsoleView : UserControl
         _timer.Tick += Timer_Tick;
     }
 
+    public event Action<string>? LineShown;
+
     public void Attach(AppServices services)
     {
         _services = services;
@@ -41,9 +43,11 @@ public partial class ConsoleView : UserControl
         }
 
         var text = new StringBuilder();
+        var latest = "";
         while (text.Length < MaximumLength / 4 && _lines.TryDequeue(out var line))
         {
             text.AppendLine(line);
+            latest = string.IsNullOrWhiteSpace(line) ? latest : line.Trim();
         }
 
         if (logBox.Text.Length + text.Length > MaximumLength)
@@ -53,6 +57,10 @@ public partial class ConsoleView : UserControl
         }
 
         logBox.AppendText(text.ToString());
+        if (latest.Length > 0)
+        {
+            LineShown?.Invoke(latest);
+        }
     }
 
     private void LogBox_ScrollChanged(object sender, ScrollChangedEventArgs e)

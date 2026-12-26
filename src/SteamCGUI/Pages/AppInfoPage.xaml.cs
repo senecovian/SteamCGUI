@@ -104,16 +104,16 @@ public partial class AppInfoPage : PageView
     {
         var depot = depotsGrid.Selection<AppDepot>().FirstOrDefault();
         await Services.Session.EnsureLoggedInAsync(Services.Settings.AccountName);
-        (await OpenCommandAsync("download_depot", new Dictionary<string, string>
+        ShowResult(await OpenCommandAsync("download_depot", new Dictionary<string, string>
         {
             ["App ID"] = appBox.Text.Trim(),
             ["Depot ID"] = depot?.Id ?? "",
             ["Target manifest ID"] = depot?.Manifest ?? ""
-        }))?.ThrowIfFailed();
+        }));
     });
 
     private async void CommandItem_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () =>
-        (await OpenCommandAsync(CommandName(sender), new Dictionary<string, string> { ["App ID"] = appBox.Text.Trim() }))?.ThrowIfFailed());
+        ShowResult(await OpenCommandAsync(CommandName(sender), new Dictionary<string, string> { ["App ID"] = appBox.Text.Trim() })));
 
     private async void CopyButton_Click(object sender, RoutedEventArgs e) => await GuardAsync(() =>
     {

@@ -56,6 +56,21 @@ public class PageView : UserControl
         return Dialogs.ShowDialog(dialog, this) ? await RunAsync(dialog.Command, dialog.CommandText) : null;
     }
 
+    protected void ShowResult(CommandResult? result)
+    {
+        if (result is null)
+        {
+            return;
+        }
+
+        result.ThrowIfFailed();
+        var text = string.Join(Environment.NewLine, result.Lines).Trim();
+        if (text.Length > 0 && !Services.IsConsoleVisible)
+        {
+            Dialogs.ShowDialog(new ResultWindow(CommandText.Split(result.Command)[0], text), this);
+        }
+    }
+
     protected static string CommandName(object sender) => (string)((FrameworkElement)sender).Tag;
 
     protected string? ChooseFolder(string initial)

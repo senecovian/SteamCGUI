@@ -17,6 +17,12 @@ public sealed partial class DownloadManager(SteamSession session, SteamWeb web, 
 
     public bool IsRunning => _cancellation is not null;
 
+    public QueueItem? Current { get; private set; }
+
+    public int Succeeded { get; private set; }
+
+    public int Failed { get; private set; }
+
     public event Action? StateChanged;
 
     public static IReadOnlyList<string> ParseIds(string text) =>
@@ -60,18 +66,31 @@ public sealed partial class DownloadManager(SteamSession session, SteamWeb web, 
         using var cancellation = new CancellationTokenSource();
         _cancellation = cancellation;
         _stopAfterCurrent = false;
+        Succeeded = 0;
+        Failed = 0;
         StateChanged?.Invoke();
         try
         {
             while (!_stopAfterCurrent && Queue.FirstOrDefault(item => item.Status == QueueStatus.Ready && item.AppId != 0) is { } item)
             {
+                Current = item;
+                StateChanged?.Invoke();
                 await session.EnsureLoggedInAsync(settings.AccountName, cancellation.Token);
                 await DownloadAsync(item, cancellation.Token);
+                if (item.Status == QueueStatus.Failed)
+                {
+                    Failed++;
+                }
+                else
+                {
+                    Succeeded++;
+                }
             }
         }
         finally
         {
             _cancellation = null;
+            Current = null;
             SaveQueue();
             StateChanged?.Invoke();
         }

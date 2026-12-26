@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Threading;
 using SteamCGUI.Controls;
 using SteamCGUI.Models;
 using SteamCGUI.Services;
@@ -11,6 +12,11 @@ namespace SteamCGUI.Pages;
 public partial class DownloadsPage : PageView
 {
     private const string ListFilter = "Text files (*.txt)|*.txt";
+    private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
+    private QueueItem? _shownItem;
+    private DateTime _itemStarted;
+    private string _statusPrefix = "";
+    private bool _wasRunning;
 
     public DownloadsPage()
     {
@@ -19,20 +25,148 @@ public partial class DownloadsPage : PageView
 
     public event Action<string>? PageRequested;
 
+    public event Action? BrowserRequested;
+
     protected override void OnAttached()
     {
         DataContext = Services.Downloads;
-        Services.Downloads.StateChanged += UpdateButtons;
+        _timer.Tick += (_, _) => UpdateElapsed();
+        Services.Downloads.StateChanged += UpdateState;
+        Services.Downloads.Queue.CollectionChanged += (_, _) => Dispatcher.BeginInvoke(UpdateButtons);
+        Services.Downloads.Library.CollectionChanged += (_, _) => Dispatcher.BeginInvoke(UpdateButtons);
         UpdateButtons();
+    }
+
+    private void UpdateState()
+    {
+        var downloads = Services.Downloads;
+        if (downloads.IsRunning)
+        {
+            ShowRunning(downloads);
+        }
+        else
+        {
+            _timer.Stop();
+            if (_wasRunning)
+            {
+                ShowFinished(downloads);
+            }
+        }
+
+        _wasRunning = downloads.IsRunning;
+        UpdateButtons();
+    }
+
+    private void ShowRunning(DownloadManager downloads)
+    {
+        if (!_wasRunning || !ReferenceEquals(_shownItem, downloads.Current))
+        {
+            _itemStarted = DateTime.Now;
+            _shownItem = downloads.Current;
+        }
+
+        if (!_wasRunning)
+        {
+            stopButton.IsEnabled = true;
+            cancelButton.IsEnabled = true;
+        }
+
+        var done = downloads.Succeeded + downloads.Failed;
+        var remaining = downloads.Queue.Count(item => item.AppId != 0 && item.Status != QueueStatus.Failed);
+        statusTitle.Text = downloads.Current is { } current ? $"Downloading {current.Title}" : "Preparing the download";
+        _statusPrefix = $"Item {done + 1} of {Math.Max(done + remaining, done + 1)}";
+        UpdateElapsed();
+        ShowStatus("\uE896", "AccentTextFillColorPrimaryBrush", true);
+        _timer.Start();
+    }
+
+    private void ShowFinished(DownloadManager downloads)
+    {
+        var (succeeded, failed) = (downloads.Succeeded, downloads.Failed);
+        if (succeeded + failed == 0)
+        {
+            statusTitle.Text = "The download was stopped";
+            statusDetail.Text = "Unfinished items are still in the queue.";
+            ShowStatus("\uE946", "TextFillColorSecondaryBrush", false);
+        }
+        else if (failed == 0)
+        {
+            statusTitle.Text = succeeded == 1 ? "1 item was downloaded" : $"{succeeded} items were downloaded";
+            statusDetail.Text = downloads.Queue.Count == 0 ? "The queue is finished." : "Some items are still in the queue.";
+            ShowStatus("\uE73E", "SystemFillColorSuccessBrush", false);
+        }
+        else
+        {
+            statusTitle.Text = $"{succeeded} downloaded, {failed} failed";
+            statusDetail.Text = "The Status column in the queue shows what went wrong.";
+            ShowStatus("\uE7BA", "SystemFillColorCriticalBrush", false);
+        }
+
+        retryFailedButton.Visibility = failed > 0 ? Visibility.Visible : Visibility.Collapsed;
+        showDownloadedButton.Visibility = succeeded > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void ShowStatus(string glyph, string brush, bool running)
+    {
+        statusCard.Visibility = Visibility.Visible;
+        statusGlyph.Text = glyph;
+        statusGlyph.SetResourceReference(ForegroundProperty, brush);
+        statusProgress.Visibility = running ? Visibility.Visible : Visibility.Collapsed;
+        stopButton.Visibility = statusProgress.Visibility;
+        cancelButton.Visibility = statusProgress.Visibility;
+        dismissButton.Visibility = running ? Visibility.Collapsed : Visibility.Visible;
+        retryFailedButton.Visibility = Visibility.Collapsed;
+        showDownloadedButton.Visibility = Visibility.Collapsed;
+    }
+
+    private void UpdateElapsed()
+    {
+        var elapsed = DateTime.Now - _itemStarted;
+        var size = _shownItem?.SizeText is { Length: > 0 } text ? $", {text}" : "";
+        statusDetail.Text = $"{_statusPrefix}{size}, {(int)elapsed.TotalMinutes}:{elapsed.Seconds:00} elapsed";
     }
 
     private void UpdateButtons()
     {
-        var running = Services.Downloads.IsRunning;
-        startButton.IsEnabled = !running;
-        stopButton.IsEnabled = running;
-        cancelButton.IsEnabled = running;
+        var downloads = Services.Downloads;
+        startButton.Visibility = downloads.IsRunning ? Visibility.Collapsed : Visibility.Visible;
+        startButton.IsEnabled = downloads.Queue.Any(item => item.Status == QueueStatus.Ready && item.AppId != 0);
+        queueEmpty.Visibility = downloads.Queue.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        libraryEmpty.Visibility = downloads.Library.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        checkItem.IsEnabled = downloads.Library.Count > 0;
+        var queued = queueGrid.SelectedItems.Count;
+        removeItem.IsEnabled = queued > 0;
+        setAppItem.IsEnabled = queued > 0;
+        upItem.IsEnabled = queued == 1 && queueGrid.SelectedIndex > 0;
+        downItem.IsEnabled = queued == 1 && queueGrid.SelectedIndex < downloads.Queue.Count - 1;
+        var selected = libraryGrid.Selection<LibraryItem>();
+        installButton.IsEnabled = selected.Count > 0;
+        uninstallItem.IsEnabled = selected.Any(item => item.InstalledPaths.Count > 0);
+        updateItem.IsEnabled = selected.Count > 0;
+        deleteItem.IsEnabled = selected.Count > 0;
+        modFolderItem.IsEnabled = selected.Count == 1;
+        openItem.IsEnabled = selected.Count == 1;
+        pageItem.IsEnabled = selected.Count == 1;
     }
+
+    private void Grid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        e.Handled = true;
+        if (Services is not null)
+        {
+            UpdateButtons();
+        }
+    }
+
+    private void DismissButton_Click(object sender, RoutedEventArgs e) => statusCard.Visibility = Visibility.Collapsed;
+
+    private void ShowDownloadedButton_Click(object sender, RoutedEventArgs e)
+    {
+        tabs.SelectedItem = libraryTab;
+        statusCard.Visibility = Visibility.Collapsed;
+    }
+
+    private void BrowserButton_Click(object sender, RoutedEventArgs e) => BrowserRequested?.Invoke();
 
     private uint FallbackAppId() => appBox.Text.Trim().Length == 0 ? 0 : Dialogs.ParseAppId(appBox.Text);
 
@@ -73,7 +207,11 @@ public partial class DownloadsPage : PageView
 
     private void CancelButton_Click(object sender, RoutedEventArgs e) => Services.Downloads.Cancel();
 
-    private void RetryButton_Click(object sender, RoutedEventArgs e) => Services.Downloads.RetryFailed();
+    private async void RetryButton_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () =>
+    {
+        Services.Downloads.RetryFailed();
+        await Services.Downloads.RunAsync();
+    });
 
     private void RemoveButton_Click(object sender, RoutedEventArgs e) => Services.Downloads.Remove(queueGrid.Selection<QueueItem>());
 
@@ -112,7 +250,13 @@ public partial class DownloadsPage : PageView
     }
 
     private async void SetAppButton_Click(object sender, RoutedEventArgs e) => await GuardAsync(() =>
-        Services.Downloads.SetAppAsync(queueGrid.Selection<QueueItem>(), Dialogs.ParseAppId(appBox.Text)));
+        SetAppAsync(queueGrid.Selection<QueueItem>()));
+
+    private async Task SetAppAsync(IReadOnlyList<QueueItem> items)
+    {
+        await Services.Downloads.SetAppAsync(items, Dialogs.ParseAppId(appBox.Text));
+        UpdateButtons();
+    }
 
     private async void ImportButton_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () =>
     {
@@ -201,6 +345,7 @@ public partial class DownloadsPage : PageView
             item.InstalledPaths = await Task.Run(() => ModInstaller.Install(item, rule, folder));
             item.NotifyChanged();
             Services.Downloads.SaveLibrary();
+            UpdateButtons();
         }
     });
 
@@ -211,6 +356,7 @@ public partial class DownloadsPage : PageView
             await Task.Run(() => ModInstaller.Uninstall(item));
             item.NotifyChanged();
             Services.Downloads.SaveLibrary();
+            UpdateButtons();
         }
     });
 

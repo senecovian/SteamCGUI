@@ -66,8 +66,7 @@ public partial class CommandsPage : PageView
             Services.Session.AddSecret(secret);
         }
 
-        Services.ShowConsole();
-        (await RunAsync(editor.Command!, text)).ThrowIfFailed();
+        ShowResult(await RunAsync(editor.Command!, text));
     });
 
     private async void ScriptButton_Click(object sender, RoutedEventArgs e) => await GuardAsync(() =>

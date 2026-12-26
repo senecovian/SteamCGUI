@@ -23,9 +23,9 @@ public sealed class AppServices : IDisposable
 
     public event Action? SettingsSaved;
 
-    public event Action? ConsoleRequested;
-
     public AppSettings Settings { get; }
+
+    public bool IsConsoleVisible { get; set; }
 
     public SteamSession Session { get; }
 
@@ -49,8 +49,6 @@ public sealed class AppServices : IDisposable
         ApplySettings();
         SettingsSaved?.Invoke();
     }
-
-    public void ShowConsole() => ConsoleRequested?.Invoke();
 
     public void AddScriptLine(string command) => ScriptLineAdded?.Invoke(command);
 

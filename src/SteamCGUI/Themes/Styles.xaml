@@ -124,7 +124,6 @@
     </Style>
 
     <Style x:Key="GridRow" TargetType="DataGridRow">
-        <Setter Property="MinHeight" Value="34" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Template">
             <Setter.Value>
@@ -150,6 +149,35 @@
         </Setter>
     </Style>
 
+    <Style x:Key="SegmentTab" TargetType="TabItem">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border x:Name="back" MinWidth="160" Height="40" Margin="0,0,8,0" Padding="16,0" CornerRadius="6" BorderThickness="1"
+                            Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+                        <Grid>
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Border x:Name="line" Height="3" Margin="0,0,0,1" CornerRadius="1.5" VerticalAlignment="Bottom" Visibility="Hidden"
+                                    Background="{DynamicResource AccentFillColorDefaultBrush}" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="back" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="back" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                            <Setter TargetName="line" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="CellText" TargetType="TextBlock">
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         <Setter Property="VerticalAlignment" Value="Center" />
@@ -162,10 +190,13 @@
     </Style>
 
     <Style x:Key="ItemsGrid" TargetType="DataGrid" BasedOn="{StaticResource {x:Type DataGrid}}">
-        <Setter Property="ColumnHeaderStyle" Value="{StaticResource GridHeader}" />
-        <Setter Property="CellStyle" Value="{StaticResource GridCell}" />
-        <Setter Property="RowStyle" Value="{StaticResource GridRow}" />
+        <Style.Resources>
+            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource GridHeader}" />
+            <Style TargetType="DataGridCell" BasedOn="{StaticResource GridCell}" />
+        </Style.Resources>
         <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="RowHeight" Value="34" />
+        <Setter Property="RowStyle" Value="{StaticResource GridRow}" />
         <Setter Property="IsReadOnly" Value="True" />
         <Setter Property="CanUserAddRows" Value="False" />
         <Setter Property="CanUserDeleteRows" Value="False" />

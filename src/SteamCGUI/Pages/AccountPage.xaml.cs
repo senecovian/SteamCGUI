@@ -55,7 +55,7 @@ public partial class AccountPage : PageView
         layout.IsEnabled = false;
         try
         {
-            Show(await Services.Session.LoginAsync(account, password, code));
+            (await Services.Session.LoginAsync(account, password, code)).ThrowIfFailed();
         }
         finally
         {
@@ -63,23 +63,14 @@ public partial class AccountPage : PageView
         }
     });
 
-    private async void SignOutButton_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () => Show(await RunAsync("logoff")));
+    private async void SignOutButton_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () => ShowResult(await RunAsync("logoff")));
 
-    private async void ClearButton_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () => Show(await RunAsync("clear_credentials")));
+    private async void ClearButton_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () => ShowResult(await RunAsync("clear_credentials")));
 
-    private async void OutputButton_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () => Show(await RunAsync(CommandName(sender))));
+    private async void OutputButton_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () => ShowResult(await RunAsync(CommandName(sender))));
 
     private async void CommandItem_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () =>
     {
-        if (await OpenCommandAsync(CommandName(sender)) is { } result)
-        {
-            Show(result);
-        }
+        ShowResult(await OpenCommandAsync(CommandName(sender)));
     });
-
-    private void Show(CommandResult result)
-    {
-        Services.ShowConsole();
-        result.ThrowIfFailed();
-    }
 }

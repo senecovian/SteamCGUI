@@ -69,7 +69,7 @@ public partial class AppsPage : PageView
     {
         var name = CommandName(sender);
         var appId = Dialogs.ParseAppId(appBox.Text).ToString();
-        (await RunAsync(name, appId)).ThrowIfFailed();
+        ShowResult(await RunAsync(name, appId));
         if (name == "app_uninstall")
         {
             await RefreshListsAsync();
@@ -77,10 +77,10 @@ public partial class AppsPage : PageView
     });
 
     private async void AppItem_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () =>
-        (await OpenCommandAsync(CommandName(sender), CurrentValues()))?.ThrowIfFailed());
+        ShowResult(await OpenCommandAsync(CommandName(sender), CurrentValues())));
 
     private async void PlainItem_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () =>
-        (await RunAsync(CommandName(sender))).ThrowIfFailed());
+        ShowResult(await RunAsync(CommandName(sender))));
 
     private async void RefreshButton_Click(object sender, RoutedEventArgs e) => await GuardAsync(RefreshListsAsync);
 

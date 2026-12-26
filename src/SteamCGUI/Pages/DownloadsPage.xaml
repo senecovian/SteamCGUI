@@ -4,87 +4,148 @@
                 xmlns:ui="clr-namespace:SteamCGUI.Controls"
                 xmlns:pages="clr-namespace:SteamCGUI.Pages"
                 xmlns:globalization="clr-namespace:System.Globalization;assembly=System.Runtime">
-    <TabControl>
-        <TabItem>
-            <TabItem.Header>
-                <TextBlock Text="{Binding Queue.Count, StringFormat=Queue ({0})}" />
-            </TabItem.Header>
-            <Grid Margin="0,12,0,0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions><DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                <Button x:Name="startButton" DockPanel.Dock="Left" Style="{DynamicResource AccentButtonStyle}" VerticalAlignment="Center" Content="Start queue" Click="StartButton_Click" />
-                <Menu Style="{StaticResource CommandBar}" Margin="8,0,0,0">
-                    <MenuItem Header="Stop after current" x:Name="stopButton" Icon="{ui:Glyph E769}" Click="StopButton_Click" />
-                    <MenuItem Header="Cancel" x:Name="cancelButton" Icon="{ui:Glyph E711}" Click="CancelButton_Click" />
-                    <MenuItem Header="Retry failed" Icon="{ui:Glyph E72C}" Click="RetryButton_Click" />
-                    <MenuItem Header="Remove" Icon="{ui:Glyph E74D}" Click="RemoveButton_Click" />
-                    <MenuItem Header="Up" Icon="{ui:Glyph E74A}" ToolTip="Move the selected item up" Click="UpButton_Click" />
-                    <MenuItem Header="Down" Icon="{ui:Glyph E74B}" ToolTip="Move the selected item down" Click="DownButton_Click" />
-                    <MenuItem Header="List" Icon="{ui:Glyph E8FD}">
-                        <MenuItem Header="Set game App ID on selected items" ToolTip="Uses the App ID box" Click="SetAppButton_Click" />
-                        <Separator />
-                        <MenuItem Header="Import list..." Click="ImportButton_Click" />
-                        <MenuItem Header="Export list..." Click="ExportButton_Click" />
-                    </MenuItem>
-                </Menu>
-            </DockPanel><Border Style="{StaticResource Card}" Grid.Row="1">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="12" />
-                    <ColumnDefinition Width="170" />
-                    <ColumnDefinition Width="12" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions><TextBox x:Name="linksBox" Style="{StaticResource MultilineBox}" Height="60" AllowDrop="True" AutomationProperties.Name="Workshop links" ui:Hint.Text="Paste or drop Workshop links, collection links or item IDs" PreviewDragOver="LinksBox_PreviewDragOver" PreviewDrop="LinksBox_PreviewDrop" />
-                <TextBox x:Name="appBox" Grid.Column="2" VerticalAlignment="Center" AutomationProperties.Name="App ID" ui:Hint.Text="App ID (automatic)" />
-                <Button Grid.Column="4" VerticalAlignment="Center" Content="Add to queue" Click="AddButton_Click" />
-            </Grid>
-        </Border><Border Style="{StaticResource ListCard}" Grid.Row="2" Margin="0,12,0,0">
-        <DataGrid x:Name="queueGrid" Style="{StaticResource ItemsGrid}" ItemsSource="{Binding Queue}" Sorting="QueueGrid_Sorting">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Item" Binding="{Binding Title}" Width="*" ElementStyle="{StaticResource CellText}" SortMemberPath="Title" />
-                <DataGridTextColumn Header="Game" Binding="{Binding Game}" Width="170" ElementStyle="{StaticResource CellText}" SortMemberPath="Game" />
-                <DataGridTextColumn Header="App ID" Binding="{Binding AppId}" Width="90" ElementStyle="{StaticResource CellText}" SortMemberPath="AppId" />
-                <DataGridTextColumn Header="Item ID" Binding="{Binding Id}" Width="120" ElementStyle="{StaticResource CellText}" SortMemberPath="Id" />
-                <DataGridTextColumn Header="Size" Binding="{Binding SizeText}" Width="90" ElementStyle="{StaticResource CellText}" SortMemberPath="Size" />
-                <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="240" ElementStyle="{StaticResource CellText}" SortMemberPath="StatusText" />
-            </DataGrid.Columns>
-        </DataGrid>
-    </Border>
-</Grid>
-</TabItem>
-<TabItem>
-<TabItem.Header>
-    <TextBlock Text="{Binding Library.Count, StringFormat=Downloaded ({0})}" />
-</TabItem.Header>
-<DockPanel Margin="0,12,0,0">
-    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-        <Button x:Name="installButton" DockPanel.Dock="Left" Style="{DynamicResource AccentButtonStyle}" VerticalAlignment="Center" Content="Install to game" Click="InstallButton_Click" />
-        <Menu Style="{StaticResource CommandBar}" Margin="8,0,0,0">
-            <MenuItem Header="Remove from game" Icon="{ui:Glyph E738}" Click="UninstallButton_Click" />
-            <MenuItem Header="Set mod folder..." Icon="{ui:Glyph E8B7}" Click="ModFolderButton_Click" />
-            <MenuItem Header="Open folder" Icon="{ui:Glyph E838}" Click="OpenButton_Click" />
-            <MenuItem Header="Workshop page" Icon="{ui:Glyph E774}" Click="PageButton_Click" />
-            <MenuItem Header="Check for updates" Icon="{ui:Glyph E895}" Click="CheckButton_Click" />
-            <MenuItem Header="Download again" Icon="{ui:Glyph E896}" Click="UpdateButton_Click" />
-            <MenuItem Header="Delete" Icon="{ui:Glyph E74D}" Click="DeleteButton_Click" />
-        </Menu>
-    </DockPanel><Border Style="{StaticResource ListCard}">
-    <DataGrid x:Name="libraryGrid" Style="{StaticResource ItemsGrid}" ItemsSource="{Binding Library}" MouseDoubleClick="LibraryGrid_MouseDoubleClick">
-        <DataGrid.Columns>
-            <DataGridTextColumn Header="Item" Binding="{Binding Title}" Width="*" ElementStyle="{StaticResource CellText}" SortMemberPath="Title" />
-            <DataGridTextColumn Header="Game" Binding="{Binding Game}" Width="170" ElementStyle="{StaticResource CellText}" SortMemberPath="Game" />
-            <DataGridTextColumn Header="Item ID" Binding="{Binding Id}" Width="120" ElementStyle="{StaticResource CellText}" SortMemberPath="Id" />
-            <DataGridTextColumn Header="Size" Binding="{Binding SizeText}" Width="90" ElementStyle="{StaticResource CellText}" SortMemberPath="Size" />
-            <DataGridTextColumn Header="Downloaded" Binding="{Binding Downloaded, StringFormat=g, ConverterCulture={x:Static globalization:CultureInfo.CurrentCulture}}" Width="150" ElementStyle="{StaticResource CellText}" SortMemberPath="Downloaded" />
-            <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="190" ElementStyle="{StaticResource CellText}" SortMemberPath="StatusText" />
-        </DataGrid.Columns>
-    </DataGrid>
-</Border>
-</DockPanel>
-</TabItem>
-</TabControl>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Border x:Name="statusCard" Margin="0,0,0,12" Style="{StaticResource Card}" Visibility="Collapsed">
+            <DockPanel>
+                <TextBlock x:Name="statusGlyph" DockPanel.Dock="Left" Margin="0,0,14,0" FontSize="20" Style="{StaticResource GlyphText}" />
+                <StackPanel DockPanel.Dock="Right" Margin="16,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="stopButton" Content="Stop after this item" Click="StopButton_Click" />
+                    <Button x:Name="cancelButton" Margin="8,0,0,0" Content="Cancel now" Click="CancelButton_Click" />
+                    <Button x:Name="retryFailedButton" Content="Retry failed" Click="RetryButton_Click" />
+                    <Button x:Name="showDownloadedButton" Margin="8,0,0,0" Style="{DynamicResource AccentButtonStyle}" Content="Show downloaded items" Click="ShowDownloadedButton_Click" />
+                    <Button x:Name="dismissButton" Margin="8,0,0,0" Padding="9,8" ToolTip="Dismiss" AutomationProperties.Name="Dismiss" Content="{ui:Glyph E711}" Click="DismissButton_Click" />
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="statusTitle" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="statusDetail" Margin="0,2,0,0" Style="{StaticResource SecondaryText}" />
+                    <ProgressBar x:Name="statusProgress" Margin="0,10,0,0" IsIndeterminate="True" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <TabControl x:Name="tabs" Grid.Row="1" ItemContainerStyle="{StaticResource SegmentTab}">
+            <TabItem AutomationProperties.Name="Queue">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Margin="0,0,8,0" Style="{StaticResource GlyphText}" Text="&#xE896;" />
+                        <TextBlock Text="{Binding Queue.Count, StringFormat=Queue ({0})}" />
+                    </StackPanel>
+                </TabItem.Header>
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <Border Style="{StaticResource Card}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="linksBox" Height="60" AllowDrop="True" Style="{StaticResource MultilineBox}" AutomationProperties.Name="Workshop links"
+                                     ui:Hint.Text="Paste or drop Workshop links, collection links or item IDs" PreviewDragOver="LinksBox_PreviewDragOver" PreviewDrop="LinksBox_PreviewDrop" />
+                            <TextBox x:Name="appBox" Grid.Column="2" VerticalAlignment="Center" AutomationProperties.Name="App ID" ui:Hint.Text="App ID (automatic)" />
+                            <Button Grid.Column="4" VerticalAlignment="Center" Content="Add to queue" Click="AddButton_Click" />
+                        </Grid>
+                    </Border>
+                    <DockPanel Grid.Row="1" Margin="0,8">
+                        <Button x:Name="startButton" DockPanel.Dock="Left" VerticalAlignment="Center" Style="{DynamicResource AccentButtonStyle}" Content="Start downloading" Click="StartButton_Click" />
+                        <Menu Margin="8,0,0,0" Style="{StaticResource CommandBar}">
+                            <MenuItem x:Name="removeItem" Header="Remove" Icon="{ui:Glyph E74D}" ToolTip="Remove the selected items from the queue" Click="RemoveButton_Click" />
+                            <MenuItem x:Name="upItem" Header="Up" Icon="{ui:Glyph E74A}" ToolTip="Move the selected item up" Click="UpButton_Click" />
+                            <MenuItem x:Name="downItem" Header="Down" Icon="{ui:Glyph E74B}" ToolTip="Move the selected item down" Click="DownButton_Click" />
+                            <MenuItem x:Name="setAppItem" Header="Set App ID" Icon="{ui:Glyph E7FC}" ToolTip="Apply the App ID box to the selected items" Click="SetAppButton_Click" />
+                            <MenuItem Header="Import list..." Icon="{ui:Glyph E8B5}" Click="ImportButton_Click" />
+                            <MenuItem Header="Export list..." Icon="{ui:Glyph EDE1}" Click="ExportButton_Click" />
+                        </Menu>
+                    </DockPanel>
+                    <Border Grid.Row="2" Style="{StaticResource ListCard}">
+                        <Grid>
+                            <DataGrid x:Name="queueGrid" Style="{StaticResource ItemsGrid}" ItemsSource="{Binding Queue}" AutomationProperties.Name="Queue"
+                                      Sorting="QueueGrid_Sorting" SelectionChanged="Grid_SelectionChanged">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Item" Binding="{Binding Title}" Width="*" ElementStyle="{StaticResource CellText}" SortMemberPath="Title" />
+                                    <DataGridTextColumn Header="Game" Binding="{Binding Game}" Width="170" ElementStyle="{StaticResource CellText}" SortMemberPath="Game" />
+                                    <DataGridTextColumn Header="App ID" Binding="{Binding AppId}" Width="90" ElementStyle="{StaticResource CellText}" SortMemberPath="AppId" />
+                                    <DataGridTextColumn Header="Item ID" Binding="{Binding Id}" Width="120" ElementStyle="{StaticResource CellText}" SortMemberPath="Id" />
+                                    <DataGridTextColumn Header="Size" Binding="{Binding SizeText}" Width="90" ElementStyle="{StaticResource CellText}" SortMemberPath="Size" />
+                                    <DataGridTemplateColumn Header="Status" Width="260" SortMemberPath="StatusText">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <DockPanel>
+                                                    <ProgressBar x:Name="activity" DockPanel.Dock="Left" Width="60" Margin="0,0,10,0" VerticalAlignment="Center" IsIndeterminate="True" Visibility="Collapsed" />
+                                                    <TextBlock x:Name="status" Style="{StaticResource CellText}" Text="{Binding StatusText}" />
+                                                </DockPanel>
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                        <Setter TargetName="activity" Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Failed">
+                                                        <Setter TargetName="status" Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <StackPanel x:Name="queueEmpty" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock HorizontalAlignment="Center" FontSize="16" FontWeight="SemiBold" Text="The queue is empty" />
+                                <TextBlock Margin="0,6,0,14" HorizontalAlignment="Center" Style="{StaticResource SecondaryText}" Text="Paste links above, or pick items in the Workshop browser." />
+                                <Button HorizontalAlignment="Center" Content="Open Workshop browser" Click="BrowserButton_Click" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="libraryTab" AutomationProperties.Name="Downloaded">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Margin="0,0,8,0" Style="{StaticResource GlyphText}" Text="&#xE8F1;" />
+                        <TextBlock Text="{Binding Library.Count, StringFormat=Downloaded ({0})}" />
+                    </StackPanel>
+                </TabItem.Header>
+                <DockPanel Margin="0,12,0,0">
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Button x:Name="installButton" DockPanel.Dock="Left" VerticalAlignment="Center" Style="{DynamicResource AccentButtonStyle}" Content="Install to game" Click="InstallButton_Click" />
+                        <Menu Margin="8,0,0,0" Style="{StaticResource CommandBar}">
+                            <MenuItem x:Name="uninstallItem" Header="Remove from game" Icon="{ui:Glyph E738}" Click="UninstallButton_Click" />
+                            <MenuItem x:Name="modFolderItem" Header="Set mod folder..." Icon="{ui:Glyph E8B7}" Click="ModFolderButton_Click" />
+                            <MenuItem x:Name="openItem" Header="Open folder" Icon="{ui:Glyph E838}" Click="OpenButton_Click" />
+                            <MenuItem x:Name="pageItem" Header="Workshop page" Icon="{ui:Glyph E774}" Click="PageButton_Click" />
+                            <MenuItem x:Name="updateItem" Header="Download again" Icon="{ui:Glyph E896}" Click="UpdateButton_Click" />
+                            <MenuItem x:Name="deleteItem" Header="Delete" Icon="{ui:Glyph E74D}" Click="DeleteButton_Click" />
+                            <MenuItem x:Name="checkItem" Header="Check for updates" Icon="{ui:Glyph E895}" Click="CheckButton_Click" />
+                        </Menu>
+                    </DockPanel>
+                    <Border Style="{StaticResource ListCard}">
+                        <Grid>
+                            <DataGrid x:Name="libraryGrid" Style="{StaticResource ItemsGrid}" ItemsSource="{Binding Library}" AutomationProperties.Name="Downloaded items"
+                                      MouseDoubleClick="LibraryGrid_MouseDoubleClick" SelectionChanged="Grid_SelectionChanged">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Item" Binding="{Binding Title}" Width="*" ElementStyle="{StaticResource CellText}" />
+                                    <DataGridTextColumn Header="Game" Binding="{Binding Game}" Width="170" ElementStyle="{StaticResource CellText}" />
+                                    <DataGridTextColumn Header="Item ID" Binding="{Binding Id}" Width="120" ElementStyle="{StaticResource CellText}" />
+                                    <DataGridTextColumn Header="Size" Binding="{Binding SizeText}" Width="90" ElementStyle="{StaticResource CellText}" SortMemberPath="Size" />
+                                    <DataGridTextColumn Header="Downloaded" Binding="{Binding Downloaded, StringFormat=g, ConverterCulture={x:Static globalization:CultureInfo.CurrentCulture}}" Width="160" ElementStyle="{StaticResource CellText}" SortMemberPath="Downloaded" />
+                                    <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="200" ElementStyle="{StaticResource CellText}" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <StackPanel x:Name="libraryEmpty" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock HorizontalAlignment="Center" FontSize="16" FontWeight="SemiBold" Text="Nothing downloaded yet" />
+                                <TextBlock Margin="0,6,0,0" HorizontalAlignment="Center" Style="{StaticResource SecondaryText}" Text="Finished items from the queue appear here." />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
 </pages:PageView>

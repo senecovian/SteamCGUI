@@ -174,5 +174,5 @@ public partial class BuildPage : PageView
     private void OutputButton_Click(object sender, RoutedEventArgs e) => Browse(outputBox);
 
     private async void CommandItem_Click(object sender, RoutedEventArgs e) => await GuardAsync(async () =>
-        (await OpenCommandAsync(CommandName(sender), new Dictionary<string, string> { ["App ID"] = appBox.Text.Trim() }))?.ThrowIfFailed());
+        ShowResult(await OpenCommandAsync(CommandName(sender), new Dictionary<string, string> { ["App ID"] = appBox.Text.Trim() })));
 }

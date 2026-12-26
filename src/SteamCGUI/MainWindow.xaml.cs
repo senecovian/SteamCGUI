@@ -20,7 +20,9 @@ public partial class MainWindow : Window
     private NavigationItem _current;
     private PromptWindow? _prompt;
     private GridLength _consoleHeight = new(220);
-    private bool _consoleShown = true;
+    private string _lastCommand = "";
+    private bool _consoleShown;
+    private bool _workshopConsoleShown;
     private bool _navigating;
     private bool _startPending;
     private bool _closing;
@@ -32,6 +34,7 @@ public partial class MainWindow : Window
         PageView[] views = [accountPage, appsPage, appInfoPage, workshopPage, downloadsPage, publishPage, buildPage, commandsPage, variablesPage, scriptsPage];
         _pages = NavigationItem.Pages.Zip(views).ToDictionary(pair => pair.First, pair => pair.Second);
         _pages.Add(NavigationItem.Settings, settingsPage);
+        _consoleShown = settings.ShowConsoleAtStart;
         foreach (var page in _pages.Values)
         {
             page.Attach(_services);
@@ -48,9 +51,10 @@ public partial class MainWindow : Window
             Navigate("workshop");
             await workshopPage.OpenAsync(address);
         };
+        downloadsPage.BrowserRequested += () => Navigate("workshop");
         settingsPage.Saved += SettingsPage_Saved;
         _services.ScriptLineAdded += _ => Navigate("scripts");
-        _services.ConsoleRequested += ShowConsole;
+        consoleView.LineShown += ShowActivity;
         _services.Session.StateChanged += UpdateSession;
         _services.Session.ProgressChanged += UpdateProgress;
         _services.Session.InputRequested += RequestInput;
@@ -162,6 +166,7 @@ public partial class MainWindow : Window
         _navigation.Refresh();
         navigationList.SelectedItem = null;
         _navigating = false;
+        UpdateLayoutRows();
         if (_startPending && File.Exists(_services.Settings.EffectiveSteamCmdPath))
         {
             _startPending = false;
@@ -177,7 +182,8 @@ public partial class MainWindow : Window
             SessionState.Stopped => "SteamCMD is stopped",
             SessionState.Starting => "Starting SteamCMD",
             SessionState.WaitingForInput => "Waiting for your input",
-            SessionState.Busy => $"Running {session.CurrentCommand.Split(' ')[0]}",
+            SessionState.Busy => $"Running {_lastCommand = session.CurrentCommand.Split(' ')[0]}",
+            SessionState.Ready when _lastCommand.Length > 0 => $"Ready. Last command: {_lastCommand}",
             var state => state.ToString()
         };
         accountText.Text = session.Account switch
@@ -201,6 +207,14 @@ public partial class MainWindow : Window
         if (session.State != SessionState.WaitingForInput)
         {
             _prompt?.Close();
+        }
+    }
+
+    private void ShowActivity(string line)
+    {
+        if (progressBar.IsIndeterminate && progressBar.Visibility == Visibility.Visible)
+        {
+            progressText.Text = line;
         }
     }
 
@@ -244,15 +258,19 @@ public partial class MainWindow : Window
 
     private void ConsoleButton_Click(object sender, RoutedEventArgs e)
     {
-        _consoleShown = !_consoleShown;
+        if (HidesConsole(_current))
+        {
+            _workshopConsoleShown = !_workshopConsoleShown;
+        }
+        else
+        {
+            _consoleShown = !_consoleShown;
+        }
+
         UpdateLayoutRows();
     }
 
-    private void ShowConsole()
-    {
-        _consoleShown = true;
-        UpdateLayoutRows();
-    }
+    private bool HidesConsole(NavigationItem page) => _services.Settings.HideConsoleOnWorkshopPages && page.Group == "Workshop";
 
     private void UpdateLayoutRows()
     {
@@ -261,16 +279,20 @@ public partial class MainWindow : Window
             _consoleHeight = consoleRow.Height;
         }
 
-        var compact = _consoleShown && _pages[_current].IsCompact;
+        var hides = HidesConsole(_current);
+        _workshopConsoleShown &= hides;
+        var shown = hides ? _workshopConsoleShown : _consoleShown;
+        _services.IsConsoleVisible = shown;
+        var compact = shown && _pages[_current].IsCompact;
         var stretch = new GridLength(1, GridUnitType.Star);
         pageRow.Height = compact ? GridLength.Auto : stretch;
         pageRow.MinHeight = compact ? 0 : 240;
-        consoleRow.Height = !_consoleShown ? new GridLength(0) : compact ? stretch : _consoleHeight;
-        consoleRow.MinHeight = _consoleShown ? 130 : 0;
+        consoleRow.Height = !shown ? new GridLength(0) : compact ? stretch : _consoleHeight;
+        consoleRow.MinHeight = shown ? 130 : 0;
         consoleView.Margin = new Thickness(0, compact ? 12 : 0, 0, 0);
-        consoleView.Visibility = _consoleShown ? Visibility.Visible : Visibility.Collapsed;
-        consoleSplitter.Visibility = _consoleShown && !compact ? Visibility.Visible : Visibility.Collapsed;
-        consoleButton.Content = _consoleShown ? "Hide console" : "Show console";
+        consoleView.Visibility = shown ? Visibility.Visible : Visibility.Collapsed;
+        consoleSplitter.Visibility = shown && !compact ? Visibility.Visible : Visibility.Collapsed;
+        consoleButton.Content = shown ? "Hide console" : "Show console";
     }
 
     private async void Window_Closing(object? sender, CancelEventArgs e)

@@ -9,6 +9,8 @@ public sealed class AppSettings
     public string DownloadFolder { get; set; } = "";
     public string AccountName { get; set; } = "";
     public bool StartSessionAutomatically { get; set; } = true;
+    public bool ShowConsoleAtStart { get; set; }
+    public bool HideConsoleOnWorkshopPages { get; set; } = true;
     public bool SignInAutomatically { get; set; }
     public bool ValidateWorkshopDownloads { get; set; } = true;
     public bool UseTitlesForFolders { get; set; }

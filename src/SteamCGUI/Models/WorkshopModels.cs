@@ -26,7 +26,17 @@ public sealed class QueueItem : ObservableModel
     public string SizeText => Format.Bytes(Size);
 
     [JsonIgnore]
-    public string StatusText => Error.Length > 0 ? $"{Status}: {Error}" : Status.ToString();
+    public bool IsActive => Status is QueueStatus.Downloading or QueueStatus.Saving;
+
+    [JsonIgnore]
+    public string StatusText => (Status, Error.Length > 0) switch
+    {
+        (QueueStatus.Ready, true) => Error,
+        (QueueStatus.Ready, false) => "Waiting",
+        (QueueStatus.Saving, _) => "Copying files",
+        (_, true) => $"{Status}: {Error}",
+        _ => Status.ToString()
+    };
 }
 
 public sealed class LibraryItem : ObservableModel
