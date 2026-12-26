@@ -1,7 +1,12 @@
 # SteamCGUI
 
 A WPF Fluent interface for [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD) with a Workshop browser and downloader.
-<img width="1282" height="832" alt="image" src="https://github.com/user-attachments/assets/abf97c2a-364a-4782-b683-fc04f2d0ffce" />
+
+![Workshop downloads](docs/screenshots/workshop-downloads.png)
+
+| Apps and servers | All commands | Variables |
+| --- | --- | --- |
+| ![Apps and servers](docs/screenshots/apps-and-servers.png) | ![All commands](docs/screenshots/all-commands.png) | ![Variables](docs/screenshots/variables.png) |
 
 ## What it covers
 
@@ -20,7 +25,7 @@ A WPF Fluent interface for [SteamCMD](https://developer.valvesoftware.com/wiki/S
 
 The command and variable lists come from SteamCMD's own `find` output. **Refresh** reads them again, so commands added by later SteamCMD versions also appear.
 
-The start page, the pages shown in the menu and the theme can be changed in **Settings**. The theme follows Windows by default and changes as soon as it is saved.
+The start page, the pages shown in the menu and the theme can be changed in **Settings**. So can the console, which is hidden by default and on the Workshop pages. The theme follows Windows by default and changes as soon as it is saved.
 
 ## Requirements
 
