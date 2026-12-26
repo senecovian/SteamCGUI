@@ -20,7 +20,7 @@ public static class AppPaths
 
     private static string FindDataFolder()
     {
-        var portable = Path.Combine(AppContext.BaseDirectory, "data");
+        var portable = Path.Combine(Path.GetDirectoryName(Environment.ProcessPath)!, "data");
         try
         {
             Directory.CreateDirectory(portable);
