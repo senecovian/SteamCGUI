@@ -8,7 +8,7 @@ public partial class App : Application
 {
     private Mutex? _instance;
 
-    public static string ProductVersion => typeof(App).Assembly.GetName().Version?.ToString(3) ?? "";
+    public static string ProductVersion => typeof(App).Assembly.GetName().Version?.ToString(4) ?? "";
 
     public void ApplyTheme(string theme) => ThemeMode = theme switch
     {
