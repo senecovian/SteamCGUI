@@ -28,12 +28,14 @@
             <Grid Margin="24,16,24,12">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                     <RowDefinition x:Name="pageRow" MinHeight="240" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition x:Name="consoleRow" Height="220" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <DockPanel Margin="0,0,0,12">
+                <ui:UpdateBar x:Name="updateBar" />
+                <DockPanel Grid.Row="1" Margin="0,0,0,12">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                         <Ellipse x:Name="accountDot" Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center" />
                         <TextBlock x:Name="accountText" Margin="0,0,16,0" VerticalAlignment="Center" />
@@ -43,7 +45,7 @@
                     </StackPanel>
                     <TextBlock x:Name="titleText" FontSize="28" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                 </DockPanel>
-                <Grid x:Name="pageHost" Grid.Row="1">
+                <Grid x:Name="pageHost" Grid.Row="2">
                     <pages:AccountPage x:Name="accountPage" Visibility="Collapsed" />
                     <pages:AppsPage x:Name="appsPage" Visibility="Collapsed" />
                     <pages:AppInfoPage x:Name="appInfoPage" Visibility="Collapsed" />
@@ -56,9 +58,9 @@
                     <pages:ScriptsPage x:Name="scriptsPage" Visibility="Collapsed" />
                     <pages:SettingsPage x:Name="settingsPage" Visibility="Collapsed" />
                 </Grid>
-                <GridSplitter x:Name="consoleSplitter" Grid.Row="2" Height="12" HorizontalAlignment="Stretch" ResizeBehavior="PreviousAndNext" Background="Transparent" AutomationProperties.Name="Resize console" />
-                <ui:ConsoleView x:Name="consoleView" Grid.Row="3" />
-                <DockPanel Grid.Row="4" Margin="0,8,0,0">
+                <GridSplitter x:Name="consoleSplitter" Grid.Row="3" Height="12" HorizontalAlignment="Stretch" ResizeBehavior="PreviousAndNext" Background="Transparent" AutomationProperties.Name="Resize console" />
+                <ui:ConsoleView x:Name="consoleView" Grid.Row="4" />
+                <DockPanel Grid.Row="5" Margin="0,8,0,0">
                     <Button x:Name="consoleButton" DockPanel.Dock="Right" Content="Hide console" Click="ConsoleButton_Click" />
                     <TextBlock x:Name="stateText" VerticalAlignment="Center" />
                     <ProgressBar x:Name="progressBar" Width="200" Margin="16,0" VerticalAlignment="Center" Visibility="Collapsed" />

@@ -11,6 +11,8 @@ public sealed class AppSettings
     public bool StartSessionAutomatically { get; set; } = true;
     public bool ShowConsoleAtStart { get; set; }
     public bool HideConsoleOnWorkshopPages { get; set; } = true;
+    public bool CheckForUpdates { get; set; } = true;
+    public bool InstallUpdatesAutomatically { get; set; }
     public bool SignInAutomatically { get; set; }
     public bool ValidateWorkshopDownloads { get; set; } = true;
     public bool UseTitlesForFolders { get; set; }

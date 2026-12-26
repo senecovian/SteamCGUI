@@ -27,6 +27,8 @@ public partial class SettingsPage : PageView
 
     public event Action? Saved;
 
+    public event Action? UpdateRequested;
+
     protected override void OnAttached() => LoadSettings();
 
     public void ChooseSteamCmd()
@@ -58,6 +60,8 @@ public partial class SettingsPage : PageView
         startBox.IsChecked = settings.StartSessionAutomatically;
         validateBox.IsChecked = settings.ValidateWorkshopDownloads;
         titlesBox.IsChecked = settings.UseTitlesForFolders;
+        updatesBox.IsChecked = settings.CheckForUpdates;
+        autoUpdateBox.IsChecked = settings.InstallUpdatesAutomatically;
         _loading = false;
         SetModified(false);
     }
@@ -125,6 +129,8 @@ public partial class SettingsPage : PageView
         settings.StartSessionAutomatically = startBox.IsChecked == true;
         settings.ValidateWorkshopDownloads = validateBox.IsChecked == true;
         settings.UseTitlesForFolders = titlesBox.IsChecked == true;
+        settings.CheckForUpdates = updatesBox.IsChecked == true;
+        settings.InstallUpdatesAutomatically = autoUpdateBox.IsChecked == true;
         Services.SaveSettings();
         LoadSettings();
         Saved?.Invoke();
@@ -150,6 +156,8 @@ public partial class SettingsPage : PageView
             Dialogs.ShowDialog(new SetupWindow(Services), this);
         }
     }
+
+    private void UpdateButton_Click(object sender, RoutedEventArgs e) => UpdateRequested?.Invoke();
 
     private void DataButton_Click(object sender, RoutedEventArgs e) => Dialogs.Open(AppPaths.Data);
 

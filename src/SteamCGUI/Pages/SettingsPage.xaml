@@ -88,6 +88,9 @@
 <StackPanel>
 <TextBlock x:Name="versionText" Style="{StaticResource CardTitle}" Margin="0,0,0,4" />
 <TextBlock Style="{StaticResource SecondaryText}" Text="Free software under the GNU Lesser General Public License, version 2.1. Not affiliated with Valve." />
+<CheckBox x:Name="updatesBox" Margin="0,12,0,0" Content="Check for updates when the program starts" />
+<CheckBox x:Name="autoUpdateBox" Content="Install updates automatically" ToolTip="Updates are used the next time the program starts" IsEnabled="{Binding IsChecked, ElementName=updatesBox}" />
+<Button Margin="0,12,0,0" Content="Check for updates" Click="UpdateButton_Click" />
 <Expander Margin="0,12,0,0" Header="License text">
 <TextBox x:Name="licenseBox" Height="260" Style="{StaticResource OutputBox}" AutomationProperties.Name="License text" />
 </Expander>

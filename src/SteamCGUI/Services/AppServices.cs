@@ -11,6 +11,7 @@ public sealed class AppServices : IDisposable
         Session = new SteamSession(context);
         Downloads = new DownloadManager(Session, Web, settings);
         Games = new GameLibrary(settings);
+        Updates = new UpdateService(Web, Environment.ProcessPath!, typeof(AppServices).Assembly.GetName().Version!);
         foreach (var variable in Catalog.Variables)
         {
             variable.ApplyAtStartup = settings.StartupVariables.ContainsKey(variable.Name);
@@ -36,6 +37,8 @@ public sealed class AppServices : IDisposable
     public DownloadManager Downloads { get; }
 
     public GameLibrary Games { get; }
+
+    public UpdateService Updates { get; }
 
     public void ApplySettings()
     {

@@ -26,6 +26,7 @@ public partial class MainWindow : Window
     private bool _navigating;
     private bool _startPending;
     private bool _closing;
+    private bool _restarting;
 
     public MainWindow(AppSettings settings)
     {
@@ -45,6 +46,9 @@ public partial class MainWindow : Window
         _navigation.Filter = item => item is NavigationItem page && (page == _current || IsShown(page));
         footerList.ItemsSource = new[] { NavigationItem.Settings };
         consoleView.Attach(_services);
+        updateBar.Attach(_services);
+        updateBar.RestartRequested += Restart;
+        settingsPage.UpdateRequested += async () => await Dialogs.GuardAsync(this, updateBar.CheckAsync);
         workshopPage.QueueRequested += () => Navigate("downloads");
         downloadsPage.PageRequested += async address =>
         {
@@ -74,6 +78,7 @@ public partial class MainWindow : Window
     private async void Window_ContentRendered(object? sender, EventArgs e) => await Dialogs.GuardAsync(this, async () =>
     {
         _pages[_current].OnActivated();
+        _ = updateBar.StartAsync();
         if (!File.Exists(_services.Settings.EffectiveSteamCmdPath) && !SetUpSteamCmd())
         {
             return;
@@ -307,12 +312,14 @@ public partial class MainWindow : Window
         if (!scriptsPage.ConfirmDiscard()
             || session.State == SessionState.Busy && !Dialogs.Confirm(this, "SteamCMD is still working. Stop it and close?", "Close"))
         {
+            _restarting = false;
             return;
         }
 
         _closing = true;
         root.IsEnabled = false;
         _services.Downloads.Cancel();
+        updateBar.Cancel();
         try
         {
             await session.StopAsync();
@@ -322,7 +329,18 @@ public partial class MainWindow : Window
         }
 
         SaveAndDispose();
+        if (_restarting)
+        {
+            ((App)Application.Current).RestartProgram = _services.Updates.Program;
+        }
+
         _ = Dispatcher.BeginInvoke(Close);
+    }
+
+    private void Restart()
+    {
+        _restarting = true;
+        Close();
     }
 
     private void SaveAndDispose()

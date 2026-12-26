@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using SteamCGUI.Models;
@@ -7,7 +8,7 @@ namespace SteamCGUI.Services;
 public sealed class SteamWeb : IDisposable
 {
     private const string Remote = "https://api.steampowered.com/ISteamRemoteStorage/";
-    private readonly HttpClient _client = new() { Timeout = TimeSpan.FromSeconds(60) };
+    private readonly HttpClient _client = new() { Timeout = TimeSpan.FromSeconds(60), DefaultRequestHeaders = { { "User-Agent", "SteamCGUI" } } };
     private readonly Dictionary<string, string> _games = JsonFile.Read<Dictionary<string, string>>(AppPaths.Games);
 
     public async Task<IReadOnlyList<StoreApp>> SearchAppsAsync(string text, CancellationToken cancellationToken = default)
@@ -74,6 +75,14 @@ public sealed class SteamWeb : IDisposable
         }
 
         return results;
+    }
+
+    public async Task<T?> FindAsync<T>(string address, CancellationToken cancellationToken) where T : class
+    {
+        using var response = await _client.GetAsync(address, cancellationToken);
+        return response.StatusCode == HttpStatusCode.NotFound
+            ? null
+            : await response.EnsureSuccessStatusCode().Content.ReadFromJsonAsync<T>(cancellationToken);
     }
 
     public async Task DownloadAsync(string address, string path, IProgress<double> progress, CancellationToken cancellationToken)

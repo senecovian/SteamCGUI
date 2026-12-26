@@ -1,0 +1,19 @@
+<UserControl x:Class="SteamCGUI.Controls.UpdateBar" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:SteamCGUI.Controls"
+             Visibility="Collapsed">
+    <Border Margin="0,0,0,12" Style="{StaticResource Card}">
+        <DockPanel>
+            <TextBlock DockPanel.Dock="Left" Margin="0,0,14,0" FontSize="20" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Style="{StaticResource GlyphText}" Text="&#xE896;" />
+            <StackPanel DockPanel.Dock="Right" Margin="16,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="notesButton" Content="What's new" Click="NotesButton_Click" />
+                <Button x:Name="actionButton" Margin="8,0,0,0" Style="{DynamicResource AccentButtonStyle}" Click="ActionButton_Click" />
+                <Button x:Name="cancelButton" Margin="8,0,0,0" Content="Cancel" Click="CancelButton_Click" />
+                <Button x:Name="closeButton" Margin="8,0,0,0" Padding="9,8" ToolTip="Dismiss" AutomationProperties.Name="Dismiss" Content="{ui:Glyph E711}" Click="CloseButton_Click" />
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="titleText" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="detailText" Margin="0,2,0,0" Style="{StaticResource SecondaryText}" />
+                <ProgressBar x:Name="progressBar" Margin="0,8,0,0" />
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</UserControl>

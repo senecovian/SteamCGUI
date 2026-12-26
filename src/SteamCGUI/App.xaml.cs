@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Threading;
 using SteamCGUI.Services;
@@ -7,6 +8,8 @@ namespace SteamCGUI;
 public partial class App : Application
 {
     private Mutex? _instance;
+
+    public string? RestartProgram { get; set; }
 
     public static string ProductVersion => typeof(App).Assembly.GetName().Version?.ToString(4) ?? "";
 
@@ -33,6 +36,15 @@ public partial class App : Application
         var window = new MainWindow(settings);
         MainWindow = window;
         window.Show();
+    }
+
+    private void App_Exit(object sender, ExitEventArgs e)
+    {
+        _instance?.Dispose();
+        if (RestartProgram is { } program)
+        {
+            Process.Start(new ProcessStartInfo(program) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(program) })?.Dispose();
+        }
     }
 
     private void App_SessionEnding(object sender, SessionEndingCancelEventArgs e) => (MainWindow as MainWindow)?.CloseForShutdown();

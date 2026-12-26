@@ -27,6 +27,8 @@ The command and variable lists come from SteamCMD's own `find` output. **Refresh
 
 The start page, the pages shown in the menu and the theme can be changed in **Settings**. So can the console, which is hidden by default and on the Workshop pages. The theme follows Windows by default and changes as soon as it is saved.
 
+SteamCGUI checks this repository for a newer release when it starts, shows what changed and updates itself with one click. In **Settings** the check can be turned off, or updates can be installed automatically.
+
 ## Requirements
 
 - 64-bit Windows 10 version 1809 or later
