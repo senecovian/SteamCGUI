@@ -4,6 +4,10 @@ A WPF Fluent interface for [SteamCMD](https://developer.valvesoftware.com/wiki/S
 
 ![Workshop downloads](docs/screenshots/workshop-downloads.png)
 
+Browse the Workshop for any game inside the program, then open an item or collection to queue it or download it right away.
+
+![Workshop browser](docs/screenshots/workshop-browser.png)
+
 | Apps and servers | All commands | Variables |
 | --- | --- | --- |
 | ![Apps and servers](docs/screenshots/apps-and-servers.png) | ![All commands](docs/screenshots/all-commands.png) | ![Variables](docs/screenshots/variables.png) |
