@@ -1,4 +1,4 @@
-# SteamCGUI
+# SteamCGUI ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/senecovian/SteamCGUI/total)
 
 A WPF Fluent interface for [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD) with a Workshop browser and downloader.
 
